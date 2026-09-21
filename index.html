@@ -70,6 +70,67 @@
   .fig figcaption{color:var(--dim);font-size:12.5px;margin-top:4px}
 
   .navrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+
+  /* ── 게임 고르기 ───────────────────────────────────────── */
+  .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .gbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+        cursor:pointer;text-align:left;font:inherit;color:inherit;display:block;width:100%}
+  .gbox:hover{border-color:var(--pri)}
+  .gbox .ic{font-size:26px;line-height:1.2}
+  .gbox .t{font-size:16px;font-weight:800;margin:4px 0 2px}
+  .gprog{height:6px;background:#e8ebf0;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+  .gprog > i{display:block;height:100%;background:var(--pri);width:0;transition:width .3s}
+
+  /* OSI 쌓기 */
+  .osi{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  @media (max-width:640px){ .osi{grid-template-columns:1fr} }
+  .osihd{font-size:12.5px;font-weight:800;color:var(--dim);margin-bottom:5px}
+  .oslot{display:flex;align-items:center;gap:8px;border:1px dashed var(--line);border-radius:10px;
+         padding:7px 10px;margin-bottom:5px;background:#fbfcfe;font-size:13.5px;min-height:40px}
+  .oslot b{width:22px;height:22px;flex:none;border-radius:6px;background:#e8ebf0;color:var(--dim);
+           display:flex;align-items:center;justify-content:center;font-size:12px}
+  .oslot span{color:var(--dim);font-size:12.5px}
+  .oslot.got{border-style:solid;border-color:#bfe6cd;background:#f3fbf6}
+  .oslot.got b{background:var(--ok);color:#fff}
+  .oslot.got span{color:var(--tx);font-weight:700;font-size:13.5px}
+  .oslot.next{border-color:var(--pri);background:#f2f6ff}
+  .oslot.next b{background:var(--pri);color:#fff}
+  .ochip{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);
+         border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer;font:inherit;font-size:13.5px}
+  .ochip:hover{border-color:var(--pri)}
+  .ochip.bad{border-color:var(--no);background:#fff1f1}
+
+  /* 4지선다 */
+  .opts{display:grid;gap:7px;margin-top:10px}
+  .opt{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;
+       padding:10px 13px;cursor:pointer;font:inherit;font-size:14px;color:var(--tx)}
+  .opt:hover{border-color:var(--pri)}
+  .opt.ok{border-color:var(--ok);background:#eafaf1;font-weight:700}
+  .opt.no{border-color:var(--no);background:#fff1f1}
+  .opt.dim{opacity:.5}
+  .why{background:#f8fafc;border-left:3px solid var(--pri);border-radius:0 8px 8px 0;
+       padding:9px 12px;margin-top:11px;font-size:13.5px}
+  .why ul{margin:6px 0;padding-left:19px}
+
+  /* PLC 래더 */
+  .ladwrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;
+           margin:10px 0;overflow-x:auto}
+  .ladwrap svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+  .gon{color:var(--ok);font-weight:700}
+  .goff{color:var(--no);font-weight:700}
+  .legend{font-size:12.5px;color:var(--dim);margin-top:2px}
+
+  /* 약어 카드 뒤집기 */
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px;margin-top:10px}
+  .mcard{min-height:94px;border:1px solid var(--line);border-radius:12px;background:#eef1f5;
+         cursor:pointer;font:inherit;padding:7px;display:flex;align-items:center;justify-content:center;
+         text-align:center;line-height:1.32;color:var(--tx)}
+  .mcard i{font-style:normal;font-size:24px;color:#b6bec9}
+  .mcard.open{background:#f2f6ff;border-color:var(--pri)}
+  .mcard.open.k span{font-size:15px;font-weight:800;color:var(--pri)}
+  .mcard.open.v span{font-size:11.5px}
+  .mcard.done{background:#f3fbf6;border-color:#bfe6cd;cursor:default}
+  .mcard.done.k span{color:var(--ok)}
 </style>
 </head>
 <body>
@@ -82,6 +143,7 @@
 
   <div class="tabs">
     <button class="tab on" data-view="learn">📖 배우기</button>
+    <button class="tab" data-view="game">🎮 게임</button>
   </div>
 
   <div id="view"></div>
@@ -102,16 +164,18 @@
 <script src="data/learn/ch11.js"></script>
 <script src="data/learn/ch12.js"></script>
 <script src="data/learn/ch13.js"></script>
+<!-- 게임 자료 -->
+<script src="data/games.js"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
-   스마트공장기능사 마스터 — 배우기 화면
+   스마트공장기능사 마스터 — 배우기 + 게임
    규약: https://github.com/hongyul67-cpu/links/blob/master/CONVENTIONS.md
 
-   여기는 **정답을 다 보여 주는 단계**입니다. 시험이 아닙니다(규약 6).
-   문제 풀이는 「스마트공장기능사 필기 CBT」 도구가 맡습니다.
+   📖 배우기 는 **정답을 다 보여 주는 단계**입니다. 시험이 아닙니다(규약 6).
+   🎮 게임 은 배운 것을 손으로 굴려 보는 단계입니다. 채점은 한 번만 합니다.
+   본격적인 문제 풀이는 「스마트공장기능사 필기 CBT」 도구가 맡습니다.
 
-   내용은 `data/learn/ch01~13.js` 에 있습니다. 교재를 그대로 옮기지 않고
-   다시 쓴 글이며, 용어는 교재 표현을 그대로 씁니다.
+   배우기 내용은 `data/learn/ch01~13.js`, 게임 문제는 `data/games.js` 에 있습니다.
    진도는 표시만 하고 **다음 단계를 막지 않습니다**(잠금 없음).
    ══════════════════════════════════════════════════════════════ */
 
@@ -120,6 +184,10 @@ const CFG = { storeKey:'smart-factory-master_v1' };
 const $  = s => document.querySelector(s);
 const el = h => { const d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstElementChild; };
 const esc = s => String(s==null?'':s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+/* 섞기 — ?fix= 가 붙은 수업용 링크에서는 fixorder.js 가 Math.random 을 고정해
+   반 전체가 똑같은 순서를 보게 됩니다(규약 5). */
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; const t=a[i]; a[i]=a[j]; a[j]=t; } return a; };
+const rnd = n => (Math.random()*n)|0;
 
 const CH = (window.SF_LEARN || []).slice().sort((a,b)=>a.c-b.c);
 const cards = ch => ch.secs.reduce((n,s)=>n+s.cards.length, 0);
@@ -127,8 +195,8 @@ const cardId = (c,si,ci) => c + '-' + si + '-' + ci;
 
 const ST = load();
 function load(){
-  try{ return Object.assign({read:{}}, JSON.parse(localStorage.getItem(CFG.storeKey)||'{}')); }
-  catch(e){ return {read:{}}; }
+  try{ return Object.assign({read:{}, best:{}}, JSON.parse(localStorage.getItem(CFG.storeKey)||'{}')); }
+  catch(e){ return {read:{}, best:{}}; }
 }
 function save(){ try{ localStorage.setItem(CFG.storeKey, JSON.stringify(ST)); }catch(e){} }
 function readCount(ch){
@@ -145,7 +213,8 @@ function renderHome(v){
     <h3>무엇을 배우나요?</h3>
     <div class="muted">스마트공장기능사 필기 ${CH.length}개 챕터를 개념 카드 ${total}장으로 정리했습니다.
       여기는 <b>정답을 다 보여 주는 단계</b>라 외우려 하지 말고 한 번 훑어 읽으면 됩니다.
-      읽은 카드는 표시해 두면 어디까지 봤는지 알 수 있고, <b>안 읽어도 다음 챕터로 넘어갈 수 있습니다.</b></div>
+      읽은 카드는 표시해 두면 어디까지 봤는지 알 수 있고, <b>안 읽어도 다음 챕터로 넘어갈 수 있습니다.</b>
+      한 바퀴 읽었으면 <b>🎮 게임</b> 으로 가서 손으로 굴려 보세요.</div>
     <div class="row" style="margin-top:10px">
       <span class="pill ${done===total&&total?'ok':''}">읽은 카드 ${done} / ${total}</span>
       <button class="btn btn-ghost" id="clrRead">진도 지우기</button>
@@ -231,6 +300,459 @@ function markDone(ch){
   p.classList.toggle('ok', r===n && n>0);
 }
 
+/* ══ 게임 ═══════════════════════════════════════════════════════
+   네 가지 모두 같은 틀을 씁니다.
+     gameStart(g) 가 머리말·HUD·진행 막대를 깔고 → g.run(무대) 가 판을 벌이고
+     → 끝나면 gEnd(g, {...}) 가 계급 정산·배너·결과 제출을 맡습니다.
+   ⚠ 채점은 한 번만 합니다. 고른 뒤에는 보기를 다시 누를 수 없습니다(규약 6). */
+
+const GAMES = [
+  { id:'osi',    icon:'🧱', name:'OSI 7계층 쌓기', tag:'CH 01 통신 네트워크',
+    desc:'아래(1 물리)부터 위(7 응용)까지 순서대로 쌓습니다. 이름 · 하는 일 · 대표 장비 세 판.', run:runOsi },
+  { id:'sensor', icon:'🔎', name:'센서 골라 쓰기', tag:'CH 11 센서 활용기술',
+    desc:'현장 상황을 읽고 알맞은 센서를 고릅니다. 12문항.', run:runSensor },
+  { id:'ladder', icon:'⚡', name:'PLC 래더 참 · 거짓', tag:'CH 08 PLC 제어',
+    desc:'접점 기호와 입력 상태를 보고 출력이 켜지는지 답합니다. 10문항.', run:runLadder },
+  { id:'abbr',   icon:'🔤', name:'약어 카드 뒤집기', tag:'전 챕터 용어',
+    desc:'약어와 뜻을 짝지어 16장을 모두 뒤집습니다.', run:runAbbr }
+];
+const gameOf = id => GAMES.find(g=>g.id===id);
+
+function renderGames(v){
+  v.appendChild(el(`<div class="card">
+    <h3>손으로 굴려 보기</h3>
+    <div class="muted">📖 배우기에서 읽은 것을 게임으로 확인합니다.
+      틀려도 괜찮습니다 — 왜 그런지 그 자리에서 알려 줍니다.
+      <b>고르고 나면 다시 고를 수 없으니</b> 한 번에 정해 주세요.
+      결과는 계급(RP)에 합산되고, 「스마트공장기능사 필기 CBT」 도구와 점수를 같이 씁니다.</div>
+  </div>`));
+  const grid = el('<div class="ggrid"></div>');
+  GAMES.forEach(g=>{
+    const best = ST.best[g.id];
+    const b = el(`<button class="gbox">
+        <div class="ic">${g.icon}</div>
+        <div class="t">${esc(g.name)}</div>
+        <div class="muted">${esc(g.desc)}</div>
+        <div class="row" style="margin-top:9px">
+          <span class="pill">${esc(g.tag)}</span>
+          ${best!=null ? `<span class="pill ${best>=80?'ok':''}">최고 ${best}점</span>` : ''}
+        </div>
+      </button>`);
+    b.onclick = ()=> gameStart(g);
+    grid.appendChild(b);
+  });
+  v.appendChild(grid);
+}
+
+function gameStart(g){
+  const v = $('#view'); v.innerHTML = '';
+  if(window.FX) FX.reset();
+  v.appendChild(el(`<div class="card">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div>
+        <div class="pill">${esc(g.tag)}</div>
+        <h3 style="font-size:18px;margin:6px 0 0">${g.icon} ${esc(g.name)}</h3>
+      </div>
+      <button class="btn btn-ghost" id="gBack">← 게임 고르기</button>
+    </div>
+    <div id="gHud" style="margin-top:12px"></div>
+    <div class="gprog"><i id="gBar"></i></div>
+    <div class="muted" id="gStep">시작합니다</div>
+  </div>`));
+  $('#gBack').onclick = ()=> render('game');
+  if(window.FX) FX.hud($('#gHud'));
+  const stage = el('<div id="gStage"></div>');
+  v.appendChild(stage);
+  g.run(stage);
+  scrollTo(0,0);
+}
+function gProg(done, total, label){
+  const b = $('#gBar'); if(b) b.style.width = (total? done/total*100 : 0) + '%';
+  const s = $('#gStep'); if(s) s.textContent = label;
+}
+function gEnd(g, o){
+  const ok = o.ok, total = o.total, unit = o.unit || '문항';
+  const pct = total ? Math.round(ok/total*100) : 0;
+  const miss = total - ok;
+  if(ST.best[g.id]==null || pct > ST.best[g.id]){ ST.best[g.id] = pct; save(); }
+
+  /* 마지막 문항 카드를 치운다 — 남겨 두면 「다음 →」 를 한 번 더 눌러
+     결과 카드가 겹쳐 쌓인다. */
+  $('#gStage').innerHTML = '';
+
+  const res = window.Rank ? Rank.award(pct, {mode:g.name}) : null;
+  const box = el(`<div class="card">
+    <h3>${g.icon} ${esc(g.name)} — 끝!</h3>
+    <div class="row" style="margin-top:6px">
+      <span class="pill ${pct>=80?'ok':''}">${esc(o.okLabel||'맞힘')} ${ok} / ${total} ${esc(unit)} · ${pct}점</span>
+      ${window.FX ? `<span class="pill">연출 점수 ${FX.score()}</span>
+      <span class="pill">최고 콤보 ${FX.best()}</span>` : ''}
+    </div>
+    ${o.note ? `<div class="why">${o.note}</div>` : ''}
+    ${res ? `<div style="margin-top:12px">${Rank.resultBox(res)}</div>` : ''}
+    <div class="row" id="gBtns" style="margin-top:14px">
+      <button class="btn btn-primary" id="gAgain">다시 하기</button>
+      <button class="btn" id="gPick">다른 게임</button>
+    </div>
+  </div>`);
+  $('#gStage').appendChild(box);
+  $('#gAgain').onclick = ()=> gameStart(g);
+  $('#gPick').onclick  = ()=> render('game');
+
+  if(window.ResultCollector){
+    ResultCollector.attach($('#gBtns'),
+      ()=>({ score:pct, correct:ok, total:total, durationSec:0 }),
+      { mode:'스마트공장기능사 — ' + g.name, extra:[g.tag] });
+  }
+  gProg(1,1,'끝났습니다');
+  if(window.FX){
+    FX.banner({
+      icon: g.icon,
+      title: pct===100 ? '완벽합니다!' : (pct>=80 ? '잘했어요!' : (pct>=60 ? '통과!' : '한 번 더 해 볼까요')),
+      sub: `${ok} / ${total} ${unit} · <b>${pct}점</b>`,
+      stars: FX.starsFor(miss),
+      btn: '결과 보기 →'
+    });
+  }
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ── 게임 1 · OSI 7계층 쌓기 ───────────────────────────────── */
+function runOsi(stage){
+  const L = (window.SF_OSI||[]).slice().sort((a,b)=>a.n-b.n);
+  if(L.length !== 7) return stage.appendChild(el('<div class="card">자료를 불러오지 못했습니다.</div>'));
+  const ROUNDS = [
+    { k:'name', t:'1판 · 계층 이름', hint:'계층 이름을 아래(1 물리)부터 차례로 올려 놓으세요.' },
+    { k:'fn',   t:'2판 · 하는 일',   hint:'설명이 가리키는 계층을 아래부터 차례로 올려 놓으세요.' },
+    { k:'ex',   t:'3판 · 대표 장비 · 프로토콜', hint:'여기서 쓰이는 것들을 아래부터 차례로 올려 놓으세요.' }
+  ];
+  let ri = 0, need = 1, shots = 0;
+  const HITS = ROUNDS.length * 7;
+
+  stage.appendChild(el(`<div class="card">
+    <h3 id="osiT"></h3>
+    <div class="muted" id="osiH"></div>
+    <div class="osi" style="margin-top:12px">
+      <div><div class="osihd">쌓은 탑 (위 7 ↔ 아래 1)</div><div id="osiStack"></div></div>
+      <div><div class="osihd">골라 놓기</div><div id="osiPick"></div></div>
+    </div>
+  </div>`));
+
+  function paintStack(){
+    const st = $('#osiStack'); st.innerHTML = '';
+    for(let n=7; n>=1; n--){
+      const got = n < need;
+      st.appendChild(el(`<div class="oslot ${got?'got':''} ${n===need?'next':''}">
+        <b>${n}</b><span>${got ? esc(L[n-1].name) : (n===need ? '여기에 놓을 차례' : '')}</span></div>`));
+    }
+  }
+  function paintPick(){
+    const R = ROUNDS[ri];
+    const p = $('#osiPick'); p.innerHTML = '';
+    (p._order||[]).forEach(n=>{
+      if(n < need) return;
+      const c = el(`<button class="ochip">${esc(L[n-1][R.k])}</button>`);
+      c.onclick = ()=> hit(n, c);
+      p.appendChild(c);
+    });
+  }
+  function newRound(){
+    const R = ROUNDS[ri];
+    need = 1;
+    $('#osiT').textContent = R.t;
+    $('#osiH').textContent = R.hint;
+    $('#osiPick')._order = shuffle([1,2,3,4,5,6,7]);
+    paintStack(); paintPick(); prog();
+  }
+  function prog(){
+    const done = ri*7 + (need-1);
+    gProg(done, HITS, `${ROUNDS[ri].t} · ${need-1} / 7 쌓음 · 누른 횟수 ${shots}`);
+  }
+  function hit(n, c){
+    shots++;
+    if(n === need){
+      if(window.FX) FX.ok(c, {color:'#34d399'});
+      need++;
+      paintStack(); paintPick(); prog();
+      if(need > 7){
+        ri++;
+        if(ri >= ROUNDS.length){
+          return gEnd(gameOf('osi'), {
+            ok:HITS, total:shots, unit:'번 눌러', okLabel:'21칸을',
+            note:'같은 7계층을 <b>이름 · 하는 일 · 대표 장비</b> 세 가지로 쌓아 봤습니다. '
+               + '헷갈렸다면 📖 배우기 CHAPTER 01 의 OSI 7계층 카드를 다시 보세요.'
+          });
+        }
+        setTimeout(newRound, 420);
+      }
+    } else {
+      if(window.FX) FX.no(c);
+      c.classList.add('bad');
+      setTimeout(()=>c.classList.remove('bad'), 500);
+      prog();
+    }
+  }
+  newRound();
+}
+
+/* ── 게임 2 · 센서 골라 쓰기 ───────────────────────────────── */
+function runSensor(stage){
+  const N = 12;
+  const pool = shuffle(window.SF_SENSOR||[]).slice(0, N);
+  if(!pool.length) return stage.appendChild(el('<div class="card">자료를 불러오지 못했습니다.</div>'));
+  let i = 0, ok = 0;
+
+  function draw(){
+    if(i >= pool.length){
+      return gEnd(gameOf('sensor'), {
+        ok:ok, total:pool.length, unit:'문항',
+        note:'센서는 <b>무엇을 · 어떤 환경에서 · 닿아도 되는지</b> 이 셋으로 고릅니다. '
+           + '자세한 표는 📖 배우기 CHAPTER 11 에 있습니다.'
+      });
+    }
+    const q = pool[i];
+    gProg(i, pool.length, `${i+1} / ${pool.length}문항 · 맞힘 ${ok}`);
+    stage.innerHTML = '';
+    const box = el(`<div class="card">
+      <span class="pill">${i+1} / ${pool.length}</span>
+      <h3 style="margin-top:8px;font-size:16px;line-height:1.6">${q.q}</h3>
+      <div class="muted">알맞은 센서를 하나 고르세요.</div>
+      <div class="opts" id="sOpts"></div>
+      <div id="sAfter"></div>
+    </div>`);
+    stage.appendChild(box);
+
+    const opts = shuffle(q.o.map((t,k)=>({t:t, right:k===q.a})));
+    const btns = [];
+    opts.forEach((o,k)=>{
+      const b = el(`<button class="opt">${esc(o.t)}</button>`);
+      b.onclick = ()=> pick(k, btns, opts, q);
+      btns.push(b);
+      $('#sOpts').appendChild(b);
+    });
+  }
+  function pick(k, btns, opts, q){
+    const b = btns[k];
+    btns.forEach(x=>{ x.onclick = null; x.classList.add('dim'); });   /* 채점은 한 번만 */
+    const ai = opts.findIndex(o=>o.right);
+    btns[ai].classList.remove('dim'); btns[ai].classList.add('ok');
+    if(opts[k].right){
+      ok++;
+      if(window.FX) FX.ok(b, {color:'#34d399'});
+    } else {
+      b.classList.remove('dim'); b.classList.add('no');
+      if(window.FX) FX.no(b);
+    }
+    const o = opts[k];
+    const after = el(`<div>
+      <div class="why"><b>${o.right ? '맞았습니다' : '정답은 ' + esc(q.o[q.a])}</b> — ${esc(q.why)}</div>
+      <div class="row" style="margin-top:12px"><button class="btn btn-primary" id="sNext">다음 →</button></div>
+    </div>`);
+    $('#sAfter').appendChild(after);
+    $('#sNext').onclick = ()=>{ i++; draw(); };
+    $('#sNext').focus();
+  }
+  draw();
+}
+
+/* ── 게임 3 · PLC 래더 참 · 거짓 ───────────────────────────── */
+function runLadder(stage){
+  const N = 10;
+  const rungs = makeRungs(N);
+  let i = 0, ok = 0;
+
+  function mkC(name){ return { name:name, nc: Math.random()<0.5, on: Math.random()<0.5 }; }
+  function flows(c){ return c.nc ? !c.on : c.on; }     /* b접점은 입력이 들어오면 열린다 */
+  function out(r){
+    const c = r.c;
+    if(r.type===0) return flows(c[0]) && flows(c[1]);
+    if(r.type===1) return flows(c[0]) || flows(c[1]);
+    return (flows(c[0]) || flows(c[1])) && flows(c[2]);
+  }
+  function makeRungs(n){
+    for(let t=0; t<60; t++){
+      const list = [];
+      for(let k=0;k<n;k++){
+        const type = rnd(3);
+        const cn = type===2 ? 3 : 2;
+        const c = [];
+        for(let j=0;j<cn;j++) c.push(mkC('P'+(j+1)));
+        list.push({type:type, c:c});
+      }
+      const on = list.filter(out).length;
+      if(on >= 3 && on <= n-3) return list;            /* ON/OFF 가 한쪽으로 쏠리지 않게 */
+    }
+    return null;
+  }
+  if(!rungs) return stage.appendChild(el('<div class="card">문제를 만들지 못했습니다.</div>'));
+
+  /* ── SVG 한 줄 그리기 ── */
+  const S = '#1c2430';
+  function ln(x1,y1,x2,y2,w){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${S}" stroke-width="${w||2}" stroke-linecap="round"/>`; }
+  function contact(x,y,c){
+    return ln(x-9,y-15,x-9,y+15,3) + ln(x+9,y-15,x+9,y+15,3)
+      + (c.nc ? ln(x-13,y+14,x+13,y-14,2.4) : '')
+      + `<text x="${x}" y="${y-23}" text-anchor="middle" font-size="15" font-weight="700" fill="${S}">${c.name}</text>`
+      + `<text x="${x}" y="${y+34}" text-anchor="middle" font-size="14" font-weight="700"
+              fill="${c.on ? '#12a150' : '#6b7684'}">입력 ${c.on?'ON':'OFF'}</text>`;
+  }
+  function coil(x,y){
+    return `<path d="M ${x-11} ${y-15} A 17 17 0 0 0 ${x-11} ${y+15}" fill="none" stroke="${S}" stroke-width="2.6"/>`
+         + `<path d="M ${x+11} ${y-15} A 17 17 0 0 1 ${x+11} ${y+15}" fill="none" stroke="${S}" stroke-width="2.6"/>`
+         + `<text x="${x}" y="${y-23}" text-anchor="middle" font-size="15" font-weight="700" fill="${S}">Y0</text>`;
+  }
+  function drawSvg(r){
+    /* 선 → 흰 틈 → 기호 순서라야 접점 안쪽이 비어 보입니다 */
+    const W = 440, LX = 20, RX = 420;
+    const H = r.type===0 ? 116 : 196;   /* 병렬은 위 접점의 '입력 ON/OFF' 글자와
+                                            아래 접점 이름이 붙지 않게 넉넉히 */
+    const pos = [];
+    let cx = 0, cy = 0;
+    let wire = ln(LX, 12, LX, H-12, 2.6) + ln(RX, 12, RX, H-12, 2.6);
+    if(r.type===0){                                   /* 직렬 두 접점 */
+      const y=62;
+      wire += ln(LX,y,RX,y);
+      pos.push([130,y,r.c[0]],[245,y,r.c[1]]); cx=350; cy=y;
+    } else if(r.type===1){                            /* 병렬 두 접점 */
+      const y1=56,y2=142,a=95,b=265;
+      wire += ln(LX,y1,RX,y1)+ln(a,y1,a,y2)+ln(b,y1,b,y2)+ln(a,y2,b,y2);
+      pos.push([180,y1,r.c[0]],[180,y2,r.c[1]]); cx=350; cy=y1;
+    } else {                                          /* 병렬 둘 + 직렬 하나 */
+      const y1=56,y2=142,a=80,b=225;
+      wire += ln(LX,y1,RX,y1)+ln(a,y1,a,y2)+ln(b,y1,b,y2)+ln(a,y2,b,y2);
+      pos.push([152,y1,r.c[0]],[152,y2,r.c[1]],[290,y1,r.c[2]]); cx=380; cy=y1;
+    }
+    let gap = '', sym = '';
+    pos.forEach(p=>{
+      gap += `<rect x="${p[0]-9}" y="${p[1]-17}" width="18" height="34" fill="#fff"/>`;
+      sym += contact(p[0], p[1], p[2]);
+    });
+    gap += `<rect x="${cx-12}" y="${cy-17}" width="24" height="34" fill="#fff"/>`;
+    sym += coil(cx, cy);
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"
+              font-family="Pretendard,'맑은 고딕',system-ui,sans-serif">${wire}${gap}${sym}</svg>`;
+  }
+
+  function cLine(c){
+    return `<b>${c.name}</b> — ${c.nc ? 'b접점(평소 닫혀 있음)' : 'a접점(평소 열려 있음)'} · 입력 ${c.on?'ON':'OFF'}`
+         + ` → ${flows(c) ? '<span class="gon">통전</span>' : '<span class="goff">차단</span>'}`;
+  }
+  const RULE = [
+    '직렬이라 <b>두 접점이 모두 통전</b>해야 출력이 켜집니다.',
+    '병렬이라 <b>둘 중 하나만 통전해도</b> 출력이 켜집니다.',
+    '병렬로 묶인 둘 중 <b>하나가 통전</b>하고, 거기에 <b>직렬인 접점도 통전</b>해야 출력이 켜집니다.'
+  ];
+
+  function draw(){
+    if(i >= rungs.length){
+      return gEnd(gameOf('ladder'), {
+        ok:ok, total:rungs.length, unit:'문항',
+        note:'a접점은 입력이 들어오면 닫히고, <b>b접점은 입력이 들어오면 열립니다</b>. '
+           + '여기서 막혔다면 📖 배우기 CHAPTER 08 의 접점·래더 카드를 다시 보세요.'
+      });
+    }
+    const r = rungs[i], ans = out(r);
+    gProg(i, rungs.length, `${i+1} / ${rungs.length}문항 · 맞힘 ${ok}`);
+    stage.innerHTML = '';
+    const box = el(`<div class="card">
+      <span class="pill">${i+1} / ${rungs.length}</span>
+      <h3 style="margin-top:8px">이 래더의 출력 <b>Y0</b> 은 어떻게 됩니까?</h3>
+      <div class="ladwrap">${drawSvg(r)}</div>
+      <div class="legend">기호 — <b>┤├</b> a접점(평소 열림) · <b>┤/├</b> b접점(평소 닫힘) · <b>( )</b> 출력 코일</div>
+      <div class="opts" id="lOpts"></div>
+      <div id="lAfter"></div>
+    </div>`);
+    stage.appendChild(box);
+
+    const btns = [];
+    [[true,'ON — 코일이 켜진다'], [false,'OFF — 코일이 꺼진다']].forEach(o=>{
+      const b = el(`<button class="opt">${esc(o[1])}</button>`);
+      b.onclick = ()=> pick(o[0], b, btns, r, ans);
+      btns.push(b);
+      $('#lOpts').appendChild(b);
+    });
+  }
+  function pick(got, b, btns, r, ans){
+    btns.forEach((x,k)=>{ x.onclick = null; x.classList.add('dim'); });
+    btns[ans ? 0 : 1].classList.remove('dim');
+    btns[ans ? 0 : 1].classList.add('ok');
+    if(got === ans){ ok++; if(window.FX) FX.ok(b, {color:'#34d399'}); }
+    else { b.classList.remove('dim'); b.classList.add('no'); if(window.FX) FX.no(b); }
+
+    const after = el(`<div>
+      <div class="why"><b>${got===ans ? '맞았습니다' : '정답은 ' + (ans?'ON':'OFF')}</b>
+        <ul>${r.c.map(c=>'<li>'+cLine(c)+'</li>').join('')}</ul>
+        ${RULE[r.type]}
+        여기서는 ${ans ? '그 조건이 채워져' : '그 조건이 채워지지 않아'} Y0 이 <b>${ans?'ON':'OFF'}</b> 입니다.</div>
+      <div class="row" style="margin-top:12px"><button class="btn btn-primary" id="lNext">다음 →</button></div>
+    </div>`);
+    $('#lAfter').appendChild(after);
+    $('#lNext').onclick = ()=>{ i++; draw(); };
+    $('#lNext').focus();
+  }
+  draw();
+}
+
+/* ── 게임 4 · 약어 카드 뒤집기 ─────────────────────────────── */
+function runAbbr(stage){
+  const PAIRS = 8;
+  const pick = shuffle(window.SF_ABBR||[]).slice(0, PAIRS);
+  if(pick.length < PAIRS) return stage.appendChild(el('<div class="card">자료를 불러오지 못했습니다.</div>'));
+  const deck = [];
+  pick.forEach((p,k)=>{ deck.push({p:k, side:'k', t:p.k}); deck.push({p:k, side:'v', t:p.v}); });
+  const board = shuffle(deck);
+  let open = [], matched = 0, tries = 0, lock = false;
+
+  stage.appendChild(el(`<div class="card">
+    <h3>짝을 찾아 ${PAIRS*2}장을 모두 뒤집으세요</h3>
+    <div class="muted">약어 카드와 뜻 카드를 두 장씩 뒤집습니다. 짝이 아니면 다시 덮입니다.</div>
+    <div class="mgrid" id="mGrid"></div>
+  </div>`));
+
+  const grid = $('#mGrid');
+  board.forEach((c,idx)=>{
+    const b = el(`<button class="mcard ${c.side}"><i>?</i></button>`);
+    b.onclick = ()=> hit(idx, b, c);
+    c.btn = b;
+    grid.appendChild(b);
+  });
+  prog();
+
+  function face(c){ c.btn.classList.add('open'); c.btn.innerHTML = '<span>'+esc(c.t)+'</span>'; }
+  function back(c){ c.btn.classList.remove('open'); c.btn.innerHTML = '<i>?</i>'; }
+  function prog(){ gProg(matched, PAIRS, `짝 ${matched} / ${PAIRS} · 뒤집어 본 횟수 ${tries}`); }
+
+  function hit(idx, b, c){
+    if(lock || b.classList.contains('done') || open.indexOf(c) >= 0) return;
+    face(c);
+    open.push(c);
+    if(open.length < 2) return;
+
+    tries++;
+    const a = open[0], z = open[1];
+    if(a.p === z.p && a.side !== z.side){
+      matched++;
+      a.btn.classList.add('done'); z.btn.classList.add('done');
+      a.btn.onclick = null; z.btn.onclick = null;
+      open = [];
+      if(window.FX) FX.ok(z.btn, {color:'#34d399', n:12});
+      prog();
+      if(matched === PAIRS){
+        setTimeout(()=> gEnd(gameOf('abbr'), {
+          ok:PAIRS, total:tries, unit:'번 만에', okLabel:'8짝을',
+          note:'한 번도 헛뒤집지 않으면 8번으로 끝납니다. '
+             + '약어는 📖 배우기 여러 챕터에 흩어져 있으니 헷갈린 것만 찾아 다시 읽어 보세요.'
+        }), 480);
+      }
+    } else {
+      lock = true;
+      if(window.FX) FX.no(z.btn);
+      prog();
+      setTimeout(()=>{ back(a); back(z); open = []; lock = false; }, 820);
+    }
+  }
+}
+
 /* ── 화면 전환 ─────────────────────────────────────────────── */
 document.querySelectorAll('.tab').forEach(t=>{
   t.onclick = ()=>{
@@ -240,16 +762,18 @@ document.querySelectorAll('.tab').forEach(t=>{
 });
 function render(view){
   const v = $('#view'); v.innerHTML = '';
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x.dataset.view===view));
+  if(view==='game') return renderGames(v);
   if(!CH.length){
     v.appendChild(el('<div class="card"><h3>내용을 불러오지 못했습니다</h3>'
       + '<div class="muted">data/learn/ 의 챕터 파일을 확인해 주세요.</div></div>'));
     return;
   }
-  if(view==='learn') return renderHome(v);
+  return renderHome(v);
 }
 
 $('#hdSub').textContent = CH.length
-  ? `배우기 · ${CH.length}챕터 · 개념 ${CH.reduce((n,ch)=>n+cards(ch),0)}장`
+  ? `배우기 ${CH.length}챕터 · 개념 ${CH.reduce((n,ch)=>n+cards(ch),0)}장 · 게임 ${GAMES.length}종`
   : '내용을 불러오지 못했습니다';
 render('learn');
 </script>
