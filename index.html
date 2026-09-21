@@ -144,6 +144,7 @@
   <div class="tabs">
     <button class="tab on" data-view="learn">📖 배우기</button>
     <button class="tab" data-view="game">🎮 게임</button>
+    <button class="tab" data-view="board">📽️ 수업 슬라이드</button>
   </div>
 
   <div id="view"></div>
@@ -166,6 +167,8 @@
 <script src="data/learn/ch13.js"></script>
 <!-- 게임 자료 -->
 <script src="data/games.js"></script>
+<!-- 전자칠판 원고 — 화면은 links 의 공용 board-pro.js 가 그립니다 -->
+<script src="lesson.js"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
    스마트공장기능사 마스터 — 배우기 + 게임
@@ -753,6 +756,51 @@ function runAbbr(stage){
   }
 }
 
+/* ══ 전자칠판 수업 슬라이드 ════════════════════════════════════
+   원고는 lesson.js(window.LESSON · window.UNITS), 화면은 links 의 공용
+   board-pro.js 가 그립니다. 여기서는 단원 목차만 만들어 넘깁니다. */
+function renderBoard(v){
+  v.appendChild(el(`<div class="card">
+    <h3>📽️ 수업 슬라이드 (선생님용)</h3>
+    <div class="muted">전자칠판·빔프로젝터에 띄우는 화면입니다.
+      요점 → <b>발문</b> → 퀴즈 → 정답을 한 번에 한 단계씩 엽니다.
+      요점 속 <b>파란 빈칸</b>은 눌러야 답이 보이니 <b>먼저 물어보고</b> 여세요.
+      펜·형광펜·타이머·번호 뽑기·가리개가 화면 안에 붙어 있습니다.</div>
+  </div>`));
+
+  if(!window.BoardPro || !(window.LESSON||[]).length){
+    v.appendChild(el('<div class="card muted">수업자료를 불러오지 못했습니다. '
+      + 'lesson.js 와 공용 board-pro.js 가 붙어 있는지 확인하세요.</div>'));
+    return;
+  }
+  const U = window.UNITS || [];
+  v.appendChild(el(`<div class="card muted">단원 ${U.length}개 · 슬라이드 ${LESSON.length}장</div>`));
+  const b = el('<button class="btn btn-primary" style="width:100%;padding:14px;font-size:16px">'
+             + '📽️ 수업 슬라이드 열기 →</button>');
+  b.onclick = openBoard;
+  v.appendChild(b);
+}
+function openBoard(){
+  const ALL = window.LESSON || [], U = window.UNITS || [];
+  const menu = U.map(u=>({
+    icon:'📘', title:u.name, desc:'슬라이드 ' + u.idx.length + '장',
+    run:{ kind:'lesson', deck:u.idx.map(i=>ALL[i]) }
+  }));
+  menu.push({ icon:'📚', wide:true, title:'전체 이어서 (' + ALL.length + '장)',
+              desc:'1챕터 통신부터 13챕터 공기압까지 교재 차례대로 진행합니다.',
+              run:{ kind:'lesson', deck:ALL } });
+  menu.push({ icon:'⬜', wide:true, title:'빈 칠판',
+              desc:'슬라이드 없이 판서만. 래더나 공압 회로를 직접 그려 설명할 때.',
+              run:{ kind:'blank' } });
+
+  BoardPro.open({
+    title:'📽️ 스마트공장기능사 · 수업 슬라이드',
+    sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>'
+      + '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
+    menu: menu
+  });
+}
+
 /* ── 화면 전환 ─────────────────────────────────────────────── */
 document.querySelectorAll('.tab').forEach(t=>{
   t.onclick = ()=>{
@@ -763,7 +811,8 @@ document.querySelectorAll('.tab').forEach(t=>{
 function render(view){
   const v = $('#view'); v.innerHTML = '';
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x.dataset.view===view));
-  if(view==='game') return renderGames(v);
+  if(view==='game')  return renderGames(v);
+  if(view==='board') return renderBoard(v);
   if(!CH.length){
     v.appendChild(el('<div class="card"><h3>내용을 불러오지 못했습니다</h3>'
       + '<div class="muted">data/learn/ 의 챕터 파일을 확인해 주세요.</div></div>'));
@@ -774,6 +823,7 @@ function render(view){
 
 $('#hdSub').textContent = CH.length
   ? `배우기 ${CH.length}챕터 · 개념 ${CH.reduce((n,ch)=>n+cards(ch),0)}장 · 게임 ${GAMES.length}종`
+    + ((window.LESSON||[]).length ? ` · 슬라이드 ${LESSON.length}장` : '')
   : '내용을 불러오지 못했습니다';
 render('learn');
 </script>
@@ -782,6 +832,7 @@ render('learn');
 <script src="https://hongyul67-cpu.github.io/links/collector.js"  data-tool="스마트공장기능사"></script>
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/rank.js"       data-tool="스마트공장기능사" data-pace="class"></script>
+<script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 </body>
