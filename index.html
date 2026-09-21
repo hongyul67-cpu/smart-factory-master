@@ -225,6 +225,18 @@ function renderHome(v){
   </div>`));
   $('#clrRead').onclick = ()=>{ ST.read = {}; save(); render('learn'); };
 
+  /* 짝 도구 — 문제를 풀려면 CBT 로 (규약: 두 도구가 서로를 가리킨다) */
+  v.appendChild(el(`<div class="card" style="border-color:#bcd0f7;background:#f7faff">
+    <h3>✏️ 문제를 풀고 싶다면</h3>
+    <div class="muted">여기는 <b>개념을 익히는 곳</b>입니다. 기출 문제로 점검하려면 짝이 되는 도구에서
+      챕터별 연습 8문항 · 종합시험 20문항 · CBT 실전 60문항을 풀 수 있습니다.
+      계급(RP)은 두 도구가 같이 씁니다.</div>
+    <div class="row" style="margin-top:10px">
+      <a class="btn btn-primary" style="text-decoration:none"
+         href="https://hongyul67-cpu.github.io/smart-factory-cbt/">스마트공장기능사 필기 CBT 열기 →</a>
+    </div>
+  </div>`));
+
   const grid = el('<div class="chgrid"></div>');
   CH.forEach(ch=>{
     const n = cards(ch), r = readCount(ch);
