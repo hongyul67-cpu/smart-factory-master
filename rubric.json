@@ -1,0 +1,68 @@
+{
+  "code": "smart-factory-master",
+  "tool": "스마트공장기능사",
+  "subject": "스마트팩토리 (자격 대비 · 이론)",
+  "version": 1,
+  "updated": "2026-09-21",
+  "source": "스마트공장기능사 필기 교재(「2026 스마트공장기능사 필기」, 건기원)의 13개 챕터 구성. 배우기 화면은 개념 이해 단계라 점수를 매기지 않으므로, 평가요소는 19번 칸(게임)에서 채운다.",
+  "note": "배우기 화면은 진도만 표시하고 제출하지 않는다. 결과 제출은 19번 칸의 게임과 짝 도구인 「스마트공장기능사 필기 CBT」가 맡는다.",
+  "competencies": [
+    "문제 해결",
+    "기술 활용"
+  ],
+  "criteria": [
+    {
+      "id": "placeholder",
+      "name": "(19번 칸에서 채웁니다 — 게임 결과 평가요소)",
+      "area": "13개 챕터 개념",
+      "standard": "",
+      "standardText": "스마트공장 설비의 주요 개념을 구별해 설명할 수 있다.",
+      "match": {
+        "mode": [
+          "스마트공장기능사 — (게임 이름)"
+        ]
+      },
+      "measure": "rate",
+      "levels": [
+        {
+          "level": "상",
+          "min": 90,
+          "desc": "",
+          "phrase": "",
+          "observe": ""
+        },
+        {
+          "level": "중",
+          "min": 70,
+          "desc": "",
+          "phrase": "",
+          "observe": ""
+        },
+        {
+          "level": "하",
+          "min": 0,
+          "desc": "",
+          "phrase": "개념을 익혀 가는 단계임",
+          "observe": ""
+        }
+      ]
+    }
+  ],
+  "process": [
+    {
+      "id": "retry",
+      "when": {
+        "retry": 2
+      },
+      "phrase": "틀린 문항을 스스로 다시 풀며 부족한 부분을 보완함"
+    },
+    {
+      "id": "fast",
+      "when": {
+        "rateMin": 80,
+        "durationPerQMax": 12
+      },
+      "phrase": "개념을 빠르고 정확하게 적용함"
+    }
+  ]
+}
