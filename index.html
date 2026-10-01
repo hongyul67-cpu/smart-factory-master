@@ -69,6 +69,11 @@
   .fig svg{max-width:100%;height:auto}
   .fig figcaption{color:var(--dim);font-size:12.5px;margin-top:4px}
 
+  /* 카드 그림 (figs.js · links/fig.js) */
+  .cfig{margin:4px 0 12px}
+  .cfig + .cfig{margin-top:14px}
+  .figbtn{margin:0 0 10px;font-size:13px;padding:6px 11px}
+
   .navrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
 
   /* ── 게임 고르기 ───────────────────────────────────────── */
@@ -167,6 +172,9 @@
 <script src="data/learn/ch13.js"></script>
 <!-- 게임 자료 -->
 <script src="data/games.js"></script>
+<!-- 그림 — 그리는 도구(fig.js)는 links 의 공용 파일, 그림 모음(figs.js)은 이 저장소 것. lesson.js 보다 먼저 -->
+<script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
+<script src="figs.js"></script>
 <!-- 전자칠판 원고 — 화면은 links 의 공용 board-pro.js 가 그립니다 -->
 <script src="lesson.js"></script>
 <script>
@@ -253,6 +261,24 @@ function renderHome(v){
   v.appendChild(grid);
 }
 
+/* ── 카드 그림 (figs.js · links/fig.js) ──────────────────────
+   어느 그림이 어느 카드에 붙는지는 figs.js 의 cards(카드 제목)가 정한다.
+   같은 챕터에서 이미 나온 그림은 다시 그리지 않고 「🖼️ 그림 보기」 단추로 띄운다.
+   figs.js·fig.js 를 못 불러오면 그림 없이 글만 나온다. */
+const FIG_BY_CARD = (()=>{
+  const m = {};
+  if(!window.FIG || !window.FIGS) return m;
+  Object.keys(window.FIGS).forEach(k => (window.FIGS[k].cards||[]).forEach(t => (m[t] = m[t] || []).push(k)));
+  return m;
+})();
+function cardFigs(title, shown){
+  return (FIG_BY_CARD[title] || []).map(k => {
+    if(shown.has(k)) return `<button class="btn btn-ghost figbtn" type="button" onclick="FIG.zoom('${k}')">🖼️ 그림 보기 — ${esc(FIG.cap(k).split(' — ')[0])}</button>`;
+    shown.add(k);
+    return `<div class="cfig">${FIG.figure(k)}</div>`;
+  }).join('');
+}
+
 /* ── 한 챕터 ───────────────────────────────────────────────── */
 let curCh = null;
 function openChapter(c){
@@ -272,6 +298,7 @@ function openChapter(c){
   </div>`));
   $('#toHome').onclick = ()=> render('learn');
 
+  const shown = new Set();   /* 이 챕터에서 이미 나온 그림 — 두 번째부터는 단추로만 */
   ch.secs.forEach((s,si)=>{
     v.appendChild(el(`<div class="sec"><span>${esc(s.t)}</span><span class="line"></span>
       <span class="muted">개념 ${s.cards.length}장</span></div>`));
@@ -280,14 +307,15 @@ function openChapter(c){
       const box = el(`<div class="card ${ST.read[id]?'read':''}" data-id="${id}">
         <h3>${esc(c2.t)}</h3>
         ${c2.lead ? `<p class="lead">${c2.lead}</p>` : ''}
+        ${cardFigs(c2.t, shown)}
         <div class="body">${c2.body}</div>
         ${c2.tip ? `<div class="tip">📎 <b>쉬운 말로</b> — ${c2.tip}</div>` : ''}
         <div class="readbtn"><button class="btn btn-ghost">${ST.read[id]?'✅ 읽음':'읽었어요'}</button></div>
       </div>`);
-      box.querySelector('button').onclick = ()=>{
+      box.querySelector('.readbtn button').onclick = ()=>{
         ST.read[id] = !ST.read[id]; save();
         box.classList.toggle('read', !!ST.read[id]);
-        box.querySelector('button').textContent = ST.read[id] ? '✅ 읽음' : '읽었어요';
+        box.querySelector('.readbtn button').textContent = ST.read[id] ? '✅ 읽음' : '읽었어요';
         markDone(ch);
       };
       v.appendChild(box);
