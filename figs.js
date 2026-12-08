@@ -574,7 +574,7 @@ var FIGS = (function () {
       }
       var s = F.g(armShape(C.sub), { x: 96, y: 206, s: 1.4 });
       s += ax(60, 224, 0, 44, C.blue, 'X', 'Z') + t(16, 250, '월드 좌표계 — 베이스에 고정', { size: 14, b: 1, c: C.blue });
-      s += ax(223, 154, 45, 34, C.orange, 'X', 'Z') + t(254, 196, 'TCP', { size: 14, b: 1, c: C.orange }) + t(270, 128, '툴 좌표계', { size: 14, b: 1, c: C.orange, a: 's' });
+      s += ax(223, 154, 45, 34, C.orange, 'X', 'Z') + t(214, 182, 'TCP', { size: 14, b: 1, c: C.orange, a: 'e' })   /* X 축 글자와 겹쳐 원점 왼쪽 아래로 */ + t(270, 128, '툴 좌표계', { size: 14, b: 1, c: C.orange, a: 's' });
       s += F.g(box(-80, -9, 160, 18, { fill: C.grayL, c: C.ink, r: 9 }) + ax(-40, -9, 0, 34, C.green, 'X', 'Z'), { x: 380, y: 196, r: -14 });
       s += t(380, 240, '사용자 좌표계', { size: 14, b: 1, c: C.green, a: 'm' }) + S(380, 258, '비스듬한 컨베이어에 맞춤', { ans: true });
       return F.svg(480, 272, s);
@@ -1324,14 +1324,14 @@ var FIGS = (function () {
       var s = axes(40, 176, 180, 150, '입력', '출력');
       s += line(40, 176, 210, 50, { c: C.blue, w: 2.4 }) + path('M40,176 C100,150 150,90 210,62', { c: C.orange, w: 1.8, dash: '6 4' });
       s += poly([[110, 124], [150, 124], [150, 94]], { c: C.green, w: 1.6 }) + t(130, 138, 'Δ입력', { size: 13, c: C.green, a: 'm' }) + t(156, 110, 'Δ출력', { size: 13, c: C.green });
-      s += t(40, 204, '감도 = 기울기(Δ출력 ÷ Δ입력)', { size: 13, b: 1, c: C.green }) + t(40, 224, '점선 — 곧은 선에서 벗어남(직선성↓)', { size: 13, c: C.orange, ans: true });
+      s += t(40, 214, '감도 = 기울기(Δ출력 ÷ Δ입력)', { size: 13, b: 1, c: C.green }) + t(40, 234, '점선 — 곧은 선에서 벗어남(직선성↓)', { size: 13, c: C.orange, ans: true });
       s += axes(270, 176, 196, 150, '시간', '');
       s += poly([[270, 150], [300, 150], [300, 70], [456, 70]], { c: C.grayM, w: 2, dash: '5 4' });
       var p = [[270, 150], [300, 150]];
       for (var k = 0; k <= 30; k++) { var u = k / 30; p.push([300 + 150 * u, 150 - 80 * (1 - Math.exp(-4 * u))]); }
       s += poly(p, { c: C.blue, w: 2.4 }) + F.dim(300, 150, 380, 150, '응답 시간', { off: -16, size: 13, c: C.red });
-      s += t(282, 204, '입력이 바뀐 뒤 출력이', { size: 13, c: C.ink }) + t(282, 224, '새 값에 닿기까지', { size: 13, c: C.ink });
-      return F.svg(480, 240, s);
+      s += t(282, 214, '입력이 바뀐 뒤 출력이', { size: 13, c: C.ink }) + t(282, 234, '새 값에 닿기까지', { size: 13, c: C.ink });   /* 축 글자 「입력」과 겹쳐 10 내림 (12-08 검수) */
+      return F.svg(480, 248, s);
     });
 
   add('outTypes', ['센서의 분류와 선정 기준'],
