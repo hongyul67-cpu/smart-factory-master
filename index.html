@@ -820,8 +820,33 @@ function renderBoard(v){
   b.onclick = openBoard;
   v.appendChild(b);
 }
+/* 그림·캡션·발문·퀴즈 글자에 그 장 빈칸({{답}})이 있으면 빈칸을 다 열 때까지 흐림으로 감싼다(12-09).
+   원고(LESSON)는 그대로 두고 감싼 사본을 넘긴다 — 띄어쓰기·기호는 빼고 견준다 */
+function veilDeck(src){
+  var norm = function(x){ return String(x).replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/[\s·,()\[\]~\-–—→\/:.「」]+/g,''); };
+  var leak = function(txt, pts){
+    var T = norm(txt), re = /\{\{([^}]+)\}\}/g, m, all = (pts||[]).join(' ');
+    while((m = re.exec(all))){ var A = norm(m[1]); if(A && T.indexOf(A) >= 0) return true; }
+    return false;
+  };
+  var QLOCK = function(w){ return '<span class="gi-qlock">🔒 빈칸을 다 열면 '+w+'가 보여요</span>'; };
+  var VW = function(x){ return '<span class="gi-veil">'+x+'</span>'; };
+  return src.map(function(s){
+    var o = {}; for(var k in s) o[k] = s[k];
+    var lk = function(t){ return t != null && t !== '' && leak(t, o.pts); };
+    if(lk(o.cap)) o.cap = VW(o.cap);
+    if(o.svg && leak(o.svg, o.pts)) o.svg = '<div class="gi-vw"><div class="gi-veil">' + o.svg + '</div></div>';
+    if(lk(o.ask)) o.ask = QLOCK('발문') + VW(o.ask);
+    if(o.ansq && (lk(o.ansq) || (o.anso||[]).some(lk) || lk(o.anse))){
+      o.ansq = QLOCK('퀴즈') + VW(o.ansq);
+      o.anso = (o.anso||[]).map(VW);
+      if(o.anse) o.anse = VW(o.anse);
+    } else if(!o.ansq && lk(o.anse)) o.anse = VW(o.anse);
+    return o;
+  });
+}
 function openBoard(){
-  const ALL = window.LESSON || [], U = window.UNITS || [];
+  const ALL = veilDeck(window.LESSON || []), U = window.UNITS || [];
   const menu = U.map(u=>({
     icon:'📘', title:u.name, desc:'슬라이드 ' + u.idx.length + '장',
     run:{ kind:'lesson', deck:u.idx.map(i=>ALL[i]) }
@@ -872,6 +897,19 @@ render('learn');
 <script src="https://hongyul67-cpu.github.io/links/collector.js"  data-tool="스마트공장기능사"></script>
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/rank.js"       data-tool="스마트공장기능사" data-pace="class"></script>
+<!-- 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션·발문·퀴즈 글자에 그 장의 빈칸 답이 있으면 빈칸을 다 열 때까지 흐리게 가린다.
+     재료기호 · 전자회로 마스터와 같은 방식. 빈칸(.bp-bl)이 하나라도 닫혀 있으면 흐림 — 열리는 대로 CSS 가 알아서 걷는다. 크게 보기 창(#bp-zin)도 같다. -->
+<style>
+.gi-vw{position:relative}
+.gi-veil{transition:filter .35s,opacity .35s}
+span.gi-veil{display:inline-block}
+#bp-in:has(.bp-bl:not(.on)) .gi-veil,#bp-zin:has(.bp-bl:not(.on)) .gi-veil{filter:blur(9px) grayscale(.3);opacity:.75}
+.gi-vw::after{content:"🔒 빈칸을 다 열면 그림이 보여요";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:12px;padding:.35em .9em;font-size:clamp(12px,1.1vw,20px);font-weight:700;white-space:nowrap;pointer-events:none;display:none}
+#bp-in:has(.bp-bl:not(.on)) .gi-vw::after,#bp-zin:has(.bp-bl:not(.on)) .gi-vw::after{display:block}
+.gi-qlock{display:none;font-size:.78em;font-weight:700;background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:10px;padding:.05em .6em;margin-right:.45em;vertical-align:middle}
+#bp-in:has(.bp-bl:not(.on)) .gi-qlock,#bp-zin:has(.bp-bl:not(.on)) .gi-qlock{display:inline-block}
+.ps-root .gi-qlock{display:none!important}
+</style>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
