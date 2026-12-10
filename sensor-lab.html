@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>센서 선정 · 스마트공장 3~4차시</title>
+<style>
+:root{color-scheme:light;--ink:#182838;--dim:#415465;--line:#c8d5dc;--teal:#115950}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:var(--ink);font:16px/1.6 "맑은 고딕",system-ui,sans-serif}
+main{max-width:54rem;margin:auto;padding:1rem clamp(.8rem,3vw,2rem) 3rem}a{color:#064b70}h1{line-height:1.24;margin:.4rem 0}h2{margin:0 0 .45rem}h3{margin:.35rem 0}
+p{margin:.5rem 0 1rem}section{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(.9rem,3vw,1.5rem);margin:1rem 0;scroll-margin:.5rem}
+button,.jump a{font:inherit;font-weight:650;border:1px solid #8fa8aa;border-radius:.5rem;background:#fff;color:var(--teal);padding:.5rem .85rem;cursor:pointer}
+button:disabled{color:#66737d;background:#eef1f1;cursor:default}button.primary{background:var(--teal);color:white}.jump,.controls,.identity{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.jump a{text-decoration:none}.identity label{width:8.8rem}label{display:block;margin:.55rem 0;font-weight:600}input,textarea,select{display:block;font:inherit;border:1px solid #91a3ae;border-radius:.35rem;padding:.5rem;width:100%;color:var(--ink);background:#fff}
+textarea{min-height:4.2rem;resize:vertical}.deck{color:#fff;background:#123c44;padding:clamp(1rem,4vw,2rem);border-radius:.6rem;margin:1rem 0;min-height:12rem}
+.deck h3{font-size:clamp(1.4rem,4vw,2rem)}.deck p{font-size:clamp(1rem,2.3vw,1.27rem)}.deck strong{color:#e6d8aa}
+fieldset{border:1px solid var(--line);margin:1rem 0;padding:.85rem;min-width:0}legend{font-weight:bold;padding:0 .35rem}.observed{padding:.65rem;border-left:4px solid var(--teal);background:#edf6f3}
+.sheet-row{border-top:1px solid var(--line);padding-top:.55rem}.sheet-row p{margin:.35rem 0}.line{border-bottom:1px solid #8b969c;min-height:1.6rem}.paper{display:none}
+@page{size:A4 portrait;margin:14mm}
+@media print{body,main{margin:0;padding:0;background:white;font:11pt/1.45 sans-serif;color:#000}main>:not(#worksheet),.screen{display:none!important}.paper{display:block}
+#worksheet{border:0;margin:0;padding:0}.sheet-row{margin:5mm 0;break-inside:avoid}.line{height:8mm}.sheet-row h3{margin-top:3mm}}
+</style></head><body><main>
+<header><a href="index.html">스마트공장기능사로</a><p>스마트공장 3~4차시</p><h1>포장 라인의 센서를 그대로 쓸까?</h1>
+<p>3차시에는 무게 검사 조건을, 4차시에는 출구 통과 조건을 검토합니다. 짝과 고르는 사람·근거를 확인하는 사람을 바꾸고 각자 선정서를 제출하세요.</p>
+<nav class="jump" aria-label="수업 자료"><a href="#slides">수업 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">학생 파일 과제</a></nav></header>
+<section id="slides" tabindex="-1"><h2>수업 슬라이드</h2>
+<div class="deck" aria-live="polite"><small id="pageNo"></small><h3 id="slideTitle"></h3><p id="slideBody"></p><strong id="slideAsk"></strong></div>
+<div class="controls"><button type="button" id="prev">이전 장</button><button type="button" id="next">다음 장</button></div></section>
+<section id="worksheet" tabindex="-1"><h2>포장 라인 센서 선정 학습지</h2>
+<p class="paper">3~4차시　반 ______________　번호 ______　이름 __________________</p>
+<p>현재 저울판의 로드셀은 0~10 kg 범위에서 2 kg 상자의 무게를 잽니다. 후보는 기존 로드셀과 출구의 투과형 광센서입니다.</p>
+<div id="paperCases"></div><button class="screen" type="button" id="printSheet">빈 학습지 A4 인쇄</button></section>
+<section id="assignment" tabindex="-1"><h2>학생 파일 과제</h2><p>현재 저울판의 측정 범위는 0~10 kg입니다. 조건마다 센서와 이유를 먼저 확정하세요. 모형의 관찰 기록을 읽은 뒤 최종 선택과 근거를 적습니다.</p>
+<div id="rounds"></div>
+<form id="saveForm"><div class="identity"><label>반<input name="cls" required maxlength="16"></label><label>번호<input name="num" required maxlength="10" inputmode="numeric"></label><label>이름<input name="name" required maxlength="30"></label></div>
+<button class="primary" type="submit">답안 파일 내려받기</button>
+<p id="status" role="status">내려받은 JSON 파일을 선생님이 안내한 곳에 전달하세요.</p></form>
+<a href="https://hongyul67-cpu.github.io/cheolgyoan-master/grade-practical.html#file-grading">교사용 파일 채점</a></section>
+</main><script src="data/sensor-pair.js"></script><script>
+'use strict';
+const {options,cases}=window.SF_SENSOR_PAIR;
+const el=id=>document.getElementById(id);
+const slides=[
+  ['3차시 · 검사할 것은 무엇인가','상자의 무게는 kg 값으로 기록합니다. 물체가 한 지점을 지났는지는 그 지점의 상태가 바뀌는 순간으로 기록합니다.','짝에게 검사할 양과 검사가 이루어지는 위치를 한 문장으로 말해 봅시다.'],
+  ['3차시 · 무게와 측정 범위','저울판에 놓인 물체의 힘을 받으면 로드셀의 신호가 바뀝니다. 저울은 그 신호를 보정해 kg으로 표시합니다. 선정할 때는 예상 무게가 기기 범위 안에 있는지 확인합니다.','학습지 조건 1의 측정 범위와 새 상자 무게를 표시하고 첫 선택을 확정하세요.'],
+  ['4차시 · 한 지점을 지난 순간','투과형 광센서는 빛을 보내는 발광부와 받는 수광부가 마주 봅니다. 불투명한 물체가 사이를 지나면 수광부에 도달하는 빛이 달라집니다.','짝의 역할을 바꾸세요. 조건 2에서 관찰할 위치와 기록해야 할 변화를 찾아보세요.'],
+  ['4차시 · 판단을 검토하고 제출하기','두 조건에서 첫 선택과 모형 기록을 나란히 읽습니다. 처음 판단을 유지하거나 수정한 이유에 측정값 또는 상태 변화 한 가지를 인용하세요.','내 근거만 읽은 짝이 검사 목적과 위치를 알아낼 수 있는지 확인하고 파일을 제출하세요.']
+];
+let page=0;
+function showSlide(){
+  const [title,body,ask]=slides[page];
+  el('pageNo').textContent=(page+1)+' / '+slides.length;
+  el('slideTitle').textContent=title;el('slideBody').textContent=body;el('slideAsk').textContent=ask;
+  el('prev').disabled=page===0;el('next').disabled=page===slides.length-1;
+}
+el('prev').onclick=()=>{if(page>0)page--;showSlide()};el('next').onclick=()=>{if(page<slides.length-1)page++;showSlide()};showSlide();
+function selectOptions(){
+  return '<option value="">센서를 선택하세요</option>'+options.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
+}
+const rounds=cases.map((c,i)=>{
+  const number=i+1;
+  const paper=document.createElement('div');paper.className='sheet-row';
+  paper.innerHTML='<h3>조건 '+number+' · '+c.title+'</h3><p>'+c.question+'</p><p>① 첫 선택과 이유</p><div class="line"></div><p>② 모형 기록에서 확인한 측정값 또는 상태 변화</p><div class="line"></div><p>③ 최종 선택과 유지·수정 근거</p><div class="line"></div>';
+  el('paperCases').append(paper);
+  const form=document.createElement('form');
+  form.innerHTML='<fieldset><legend>조건 '+number+' · '+c.title+'</legend><p>'+c.question+'</p><label>첫 선택<select name="pick" required>'+selectOptions()+'</select></label><label>첫 판단의 이유<textarea name="reason" required maxlength="350"></textarea></label><button type="submit">첫 판단 확정 · 모형 기록 열기</button><div class="review" hidden><p class="observed">'+c.log+'</p><label>최종 선택<select name="finalPick">'+selectOptions()+'</select></label><label>모형 기록에서 확인한 값이나 상태 변화와 최종 선택 이유<textarea name="evidence" maxlength="500"></textarea></label></div></fieldset>';
+  el('rounds').append(form);
+  const {pick,reason,finalPick,evidence}=form.elements;
+  let fixed=null;
+  form.onsubmit=event=>{
+    event.preventDefault();if(fixed)return;
+    if(!requireText(reason))return;
+    fixed={pick:options[Number(pick.value)],reason:reason.value.trim()};
+    pick.disabled=true;reason.readOnly=true;form.querySelector('button').hidden=true;
+    form.querySelector('.review').hidden=false;finalPick.focus();
+  };
+  return {form,finalPick,evidence,answer(){
+    if(!fixed){pick.focus();return null;}
+    if(!finalPick.value){finalPick.setCustomValidity('최종 센서를 선택하세요.');finalPick.reportValidity();finalPick.setCustomValidity('');return null;}
+    if(!requireText(evidence))return null;
+    return ['조건 '+number+' · '+c.title,'첫 선택 · '+fixed.pick,'첫 이유 · '+fixed.reason,c.log,
+      '최종 선택 · '+options[Number(finalPick.value)],'학생이 짚은 근거 · '+evidence.value.trim()].join('\n');
+  }};
+});
+function requireText(input){
+  if(input.value.trim())return true;
+  input.setCustomValidity('공백 이외의 내용을 입력하세요.');input.reportValidity();input.setCustomValidity('');return false;
+}
+el('printSheet').onclick=()=>window.print();
+let savedSignature='',savedId='';
+el('saveForm').onsubmit=event=>{
+  event.preventDefault();
+  const answers=[];
+  for(const r of rounds){const answer=r.answer();if(!answer){el('status').textContent='두 조건의 첫 판단과 최종 근거를 모두 적으세요.';return;}answers.push(answer);}
+  const data={type:'practice-answer-v1',tool:'sensor',task:'스마트공장 3~4차시 · 포장 라인 센서 선정',answers};
+  for(const key of ['cls','num','name']){
+    const input=el('saveForm').elements.namedItem(key);if(!requireText(input))return;data[key]=input.value.trim();
+  }
+  const signature=JSON.stringify(data);
+  if(signature!==savedSignature){savedId=crypto.randomUUID();savedSignature=signature;}
+  data.id=savedId;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=('센서선정_'+data.cls+'_'+data.num+'_'+data.name).replace(/[\\/:*?"<>|]/g,'_')+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  el('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+};
+</script></body></html>
