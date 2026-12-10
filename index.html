@@ -539,6 +539,43 @@ function runOsi(stage){
 }
 
 /* ── 게임 2 · 센서 골라 쓰기 ───────────────────────────────── */
+function sensorPairActivity(){
+  const cases = [
+    { question:'출하 제품이 바뀌어 2 kg 상자 대신 4 kg 상자가 들어옵니다. 같은 저울판에서 포장한 상자의 무게를 계속 검사합니다. 어느 센서를 쓰겠습니까?',
+      answer:0, why:'제품이 달라져도 측정량은 무게이고 4 kg은 저울의 측정 범위 안입니다.' },
+    { question:'이번에는 무게 검사 대신, 저울판에서 2 m 떨어진 출구를 불투명한 상자가 통과하는 순간을 알아야 합니다. 출구 양쪽에 센서를 설치할 수 있고 상자 사이에는 틈이 있습니다. 어느 센서를 쓰겠습니까?',
+      answer:1, why:'출구 양쪽에 발광부와 수광부를 두면 상자가 빛을 가리는 순간을 알 수 있습니다. 저울판에서 읽은 무게는 출구의 통과 시점을 알려 주지 않습니다.' }
+  ];
+  const options = ['기존 저울판의 로드셀','출구의 투과형 광센서'];
+  const panel = el(`<details class="card"><summary><b>짝 활동 · 포장 라인의 센서를 그대로 쓸까?</b></summary>
+    <p>지금은 측정 범위가 0~10 kg인 저울판의 로드셀로 2 kg 상자의 무게를 확인합니다. 한 사람은 센서를 고르고, 짝은 무엇을 측정해야 하는지 설명하세요.</p>
+    <h3 tabindex="-1"></h3><div class="opts"></div><p role="status"></p>
+    <button class="btn" type="button" hidden></button></details>`);
+  const heading=panel.querySelector('h3'), choices=panel.querySelector('.opts'), feedback=panel.querySelector('[role=status]'), next=panel.querySelector('button');
+  let round=0;
+  function draw(){
+    const item=cases[round];
+    heading.textContent=(round+1)+' / 2 · '+item.question;
+    choices.replaceChildren(); feedback.textContent=''; next.hidden=true;
+    options.forEach((name,i)=>{
+      const button=el('<button type="button" class="opt"></button>');
+      button.textContent=name;
+      button.onclick=()=>{
+        if(i!==item.answer){
+          feedback.textContent=round===0?'새 상자의 무게와 저울의 측정 범위를 비교하고 다시 골라 보세요.':'저울판 위에 상자가 놓인 순간과 출구를 통과하는 순간이 같은지 짚어 보세요.';
+          return;
+        }
+        for(const option of choices.children) option.disabled=true;
+        feedback.textContent=item.why;
+        next.hidden=false; next.textContent=round===0?'역할 바꿔 다음 조건':'역할 바꿔 처음부터';
+      };
+      choices.appendChild(button);
+    });
+  }
+  next.onclick=()=>{round=(round+1)%cases.length;draw();heading.focus();};
+  draw();
+  return panel;
+}
 function runSensor(stage){
   const N = 12;
   const pool = shuffle(window.SF_SENSOR||[]).slice(0, N);
@@ -565,6 +602,7 @@ function runSensor(stage){
     </div>`);
     stage.appendChild(box);
 
+    if(i===0) stage.appendChild(sensorPairActivity());
     const opts = shuffle(q.o.map((t,k)=>({t:t, right:k===q.a})));
     const btns = [];
     opts.forEach((o,k)=>{
