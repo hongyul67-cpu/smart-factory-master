@@ -46,4 +46,4 @@ for(const [i,name] of signals.entries()){
  label.append(select);el('signals').append(label);
 }
 function collect(){return [signals.map((s,i)=>s+' → '+val('port'+i)).join(' / '),'입·출력 기준 · '+val('direction'),'구동 명령 '+val('command')+'초 / 완료 입력 '+val('done')+'초 / 시간 차 '+val('delay')+'초','대기 표본 시각 · '+val('waiting'),'두 신호의 판단 근거 · '+val('evidence')]}
-</script></body></html>
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script></body></html>
