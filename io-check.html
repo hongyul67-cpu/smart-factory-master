@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포장 라인 입출력 대응표</title><style>*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#182d35;font:16px/1.55 "맑은 고딕",sans-serif}main{max-width:840px;margin:auto;padding:16px}section,header{background:white;border:1px solid #bfd2d5;border-radius:10px;padding:clamp(13px,3vw,26px);margin:10px 0}h1,h2,h3{margin:.25em 0 .6em;line-height:1.36}p{margin:.6em 0}a{color:#075966}nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,nav a{font:inherit;color:#124d57;background:#eef8f8;border:1px solid #72979c;border-radius:6px;padding:6px 11px;cursor:pointer}button:disabled{opacity:.5}button.save{background:#165c66;color:white}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #245b89;outline-offset:2px}.slide,.record{background:#eff6f5;border-left:4px solid #24727b;padding:12px;margin:8px 0}fieldset{border:1px solid #acbfc5;border-radius:6px;padding:11px;margin:13px 0;min-width:0}legend{font-weight:bold}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid #9db2b8;text-align:center;padding:5px}th{background:#e9f2f2}.log{font-size:.93rem}.log th,.log td{padding:4px 3px}.row>label{flex:1 1 120px;min-width:0}input,textarea,select{font:inherit;color:inherit;border:1px solid #829da2;border-radius:4px;max-width:100%;padding:4px}label{display:block;margin:6px 0}input,textarea,select{display:block}input,textarea,.row select{width:100%}textarea{min-height:54px}.blank{border-bottom:1px solid #8fa5ac;min-height:2em}.note{font-size:.93rem}.paper-entry{min-height:2.4em}@media(max-width:480px){main{padding:8px}table{font-size:.88rem}.log{font-size:.83rem}.log th,.log td{padding:4px 2px}}
+@page{size:A4 portrait;margin:13mm}@media print{body{background:white;font-size:10.5pt;color:black}main{max-width:none;padding:0}main>:not(#worksheet),#worksheet button{display:none}#worksheet{padding:0;margin:0;border:0}#worksheet td{height:7mm}.blank{min-height:9mm}#worksheet .log th,#worksheet .log td{padding:2px}.note{font-size:10pt}}</style></head>
+<body><main><header><p>스마트공장 5~6차시 · 학기 5~6주</p><h1>포장 라인 입출력 대응표</h1><p>포장 장치의 구동 명령과 포장 완료 확인이 언제 바뀌는지 모형의 신호 기록으로 비교합니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav><p class="note"><a href="index.html">과목 홈</a> · <a href="sensor-lab.html">이전 수업 · 검사 목적과 센서 선정</a></p></header>
+<section id="slides"><h2>설명 슬라이드</h2><div class="slide" aria-live="polite"><h3 id="heading"></h3><p id="bodyText"></p><p id="ask"></p></div><nav aria-label="슬라이드 이동"><button type="button" id="prev">이전 슬라이드</button><span id="position"></span><button type="button" id="next">다음 슬라이드</button></nav></section>
+<section id="worksheet"><h2>포장 라인 입출력 대응표 학습지</h2><p>스마트공장 5~6차시 · 학기 5~6주　반 ______　번호 ______　이름 __________</p><p>5주 · 아래 모형에서 각 신호가 처음 1이 된 주소를 찾고 입력/출력을 구분하세요.</p><p class="note">현장 사건: 1초 기동 버튼 누름, 3초 상자 도착, 4초 포장 구동 명령, 5초 포장 중, 6초 완료 위치 감지. 1은 신호 있음, 0은 신호 없음입니다.</p><div id="paperLog"></div><table><thead><tr><th>현장 신호</th><th>PLC 주소</th><th>입력/출력</th></tr></thead><tbody><tr><th>컨베이어 기동 버튼</th><td></td><td></td></tr><tr><th>포장 위치 도착 센서</th><td></td><td></td></tr><tr><th>포장 장치 구동 명령</th><td></td><td></td></tr><tr><th>포장 완료 센서</th><td></td><td></td></tr></tbody></table><p class="blank">6주 · 명령 시작 시각 ______　완료 확인 시각 ______　시간 차 ______</p><p class="blank">명령은 1이지만 완료는 0인 표본 시각과 두 주소의 값</p><p class="blank">“구동 명령이 나왔으니 포장이 끝났다”는 판단을 기록으로 검토하세요.</p><button type="button" id="print">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제 · 포장 라인 입출력 대응표</h2><h3>포장 라인 신호 기록</h3><p>각 시점에서 1은 신호 있음, 0은 신호 없음입니다. 현장 사건과 처음 1이 된 주소를 연결하세요.</p><div class="record" aria-live="polite"><p id="event"></p><div id="liveLog"></div></div><nav aria-label="모형 기록 이동"><button type="button" id="back">이전 시점</button><span id="step"></span><button type="button" id="forward">다음 시점</button></nav>
+<form id="form"><fieldset><legend>제출자</legend><div class="row"><label>반<input required name="cls" maxlength="30"></label><label>번호<input required name="num" maxlength="15"></label><label>이름<input required name="student" maxlength="30"></label></div></fieldset><fieldset><legend>5주 · 현장 신호의 PLC 주소</legend><div id="signals" class="row"></div><label>입력과 출력을 구분한 기준<textarea required maxlength="350" name="direction"></textarea></label></fieldset>
+<fieldset><legend>6주 · 구동과 완료 시각 대조</legend><div class="row"><label>구동 명령 시작 (초)<input required name="command" type="number" min="0" step="1"></label><label>완료 입력 시작 (초)<input required name="done" type="number" min="0" step="1"></label><label>두 시각의 차이 (초)<input required name="delay" type="number" min="0" step="1"></label></div><label>명령은 1이지만 완료 입력은 0인 표본 시각을 모두 적으세요.<input required maxlength="60" name="waiting"></label><label>“구동 명령이 나왔으니 포장이 끝났다”는 설명을 두 신호의 시각·값으로 검토하세요.<textarea required maxlength="500" name="evidence"></textarea></label></fieldset><p>모든 시점을 확인하고 근거를 작성한 뒤 답안 파일을 선생님이 안내한 곳에 제출하세요.</p><button type="submit" class="save">답안 파일 내려받기</button><p id="status" role="status"></p></form></section></main>
+<script>
+const deck=[["5주 · 제어기를 기준으로 입출력 읽기","프로그래머블 로직 컨트롤러(PLC)는 버튼과 센서의 상태를 입력으로 읽고, 계산한 구동 명령을 출력으로 보냅니다. 이 수업의 주소에서 I는 입력, Q는 출력입니다.","모터를 돌리라는 명령과 모터가 도는 것을 감지한 신호는 각각 어느 방향으로 이동할까요?"],["5주 · 현장 사건과 주소 대응","이 연습 모형의 I0.0, I0.1, I0.2와 Q0.0은 각각 한 신호를 뜻합니다. 주소 배정은 장치마다 달라질 수 있습니다. 처음 0에서 1로 바뀌는 시각을 현장 사건과 맞춰 보세요.","주소만 보고 신호 이름을 짐작하기 어려우면 어떤 시각의 자료를 대조할까요?"],["6주 · 명령 직후의 대기 읽기","명령이 나간 뒤 기계가 이동하고 센서가 감지하기까지 시간이 걸립니다. 예를 들어 2초에 이송을 요청하고 5초에 도착이 확인되면 두 사건의 시간 차는 3초입니다.","명령은 1, 확인은 0인 표본에서 무엇을 말할 수 있나요?"],["6주 · 확인한 내용과 남은 질문","모형은 한 시각의 신호를 한 줄로 기록합니다. 명령이 들어갔다는 사실과 결과가 나왔다는 사실을 각각의 신호로 설명하세요.","완료 입력이 아직 0인 기록 한 줄만 보고 고장이라고 단정할 수 있을까요?"]],headers=["시각","I0.0","I0.1","Q0.0","I0.2"],records=[["초기 대기. 입출력 모두 0.","0초",0,0,0,0],["기동 버튼을 누름. 컨베이어 운전이 시작됩니다.","1초",1,0,0,0],["버튼에서 손을 뗀 뒤 상자가 포장 위치에 도착합니다.","3초",0,1,0,0],["포장 장치에 구동 명령이 나갑니다.","4초",0,1,1,0],["포장 장치가 움직이는 중입니다.","5초",0,1,1,0],["완료 위치가 감지됩니다.","6초",0,1,1,1]];
+const toolKey="iocheck",taskName="포장 라인 입출력 대응표";
+const el=id=>document.getElementById(id),form=el('form');
+let slide=0;
+function drawSlide(){const [title,text,ask]=deck[slide];el('heading').textContent=title;el('bodyText').textContent=text;el('ask').textContent=ask;el('prev').disabled=slide===0;el('next').disabled=slide===deck.length-1;el('position').textContent=(slide+1)+' / '+deck.length}
+el('next').onclick=()=>{slide++;drawSlide()};el('prev').onclick=()=>{slide--;drawSlide()};drawSlide();
+el('print').onclick=()=>window.print();
+const val=n=>form.elements[n].value.trim();
+let prior='',id='';
+form.onsubmit=e=>{
+ e.preventDefault();
+ for(const field of form.querySelectorAll('[required]')){if(!field.value.trim()){field.focus();el('status').textContent='빈칸을 작성하세요.';return}}
+ if(visited.size!==records.length){el('status').textContent='모형 기록을 마지막 시점까지 확인하세요.';el('forward').focus();return}
+ const answer={type:'practice-answer-v1',tool:toolKey,task:taskName,cls:val('cls'),num:val('num'),name:val('student'),answers:collect()};
+ const signature=JSON.stringify(answer);if(prior!==signature){id=crypto.randomUUID();prior=signature}answer.id=id;
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+ link.href=url;link.download=(taskName+'_'+answer.cls+'_'+answer.num+'_'+answer.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);el('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
+};
+function renderTable(host,heads,rows){
+ const table=document.createElement('table');table.className='log';const head=table.createTHead().insertRow();
+ for(const title of heads){const th=document.createElement('th');th.scope='col';th.textContent=title;head.append(th)}
+ const body=table.createTBody();for(const values of rows){const row=body.insertRow();for(const v of values)row.insertCell().textContent=v}
+ host.replaceChildren(table);
+}
+let step=0;const visited=new Set();
+function showRecord(){
+ visited.add(step);el('back').disabled=step===0;el('forward').disabled=step===records.length-1;el('step').textContent=(step+1)+' / '+records.length;
+ el('event').textContent=records[step][0];renderTable(el('liveLog'),headers,[records[step].slice(1)]);
+}
+el('back').onclick=()=>{step--;showRecord()};el('forward').onclick=()=>{step++;showRecord()};showRecord();
+renderTable(el('paperLog'),headers,records.map(r=>r.slice(1)));
+const signals=['컨베이어 기동 버튼','포장 위치 도착 센서','포장 장치 구동 명령','포장 완료 센서'];
+for(const [i,name] of signals.entries()){
+ const label=document.createElement('label');label.textContent=name;const select=document.createElement('select');select.required=true;select.name='port'+i;
+ for(const entry of ['','I0.0 · 입력','I0.1 · 입력','I0.2 · 입력','Q0.0 · 출력'])select.add(new Option(entry||'주소 선택',entry));
+ label.append(select);el('signals').append(label);
+}
+function collect(){return [signals.map((s,i)=>s+' → '+val('port'+i)).join(' / '),'입·출력 기준 · '+val('direction'),'구동 명령 '+val('command')+'초 / 완료 입력 '+val('done')+'초 / 시간 차 '+val('delay')+'초','대기 표본 시각 · '+val('waiting'),'두 신호의 판단 근거 · '+val('evidence')]}
+</script></body></html>
