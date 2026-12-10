@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모터와 공압 실린더의 동작 검증</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#182d35;font:16px/1.55 "맑은 고딕",sans-serif}main{max-width:840px;margin:auto;padding:16px}section,header{background:white;border:1px solid #bfd2d5;border-radius:10px;padding:clamp(13px,3vw,26px);margin:10px 0}h1,h2,h3{margin:.25em 0 .6em;line-height:1.36}p{margin:.6em 0}a{color:#075966}nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,nav a{font:inherit;color:#124d57;background:#eef8f8;border:1px solid #72979c;border-radius:6px;padding:6px 11px;cursor:pointer}button:disabled{opacity:.5}button.save{background:#165c66;color:white}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #245b89;outline-offset:2px}.slide,.record{background:#eff6f5;border-left:4px solid #24727b;padding:12px;margin:8px 0}fieldset{border:1px solid #acbfc5;border-radius:6px;padding:11px;margin:13px 0;min-width:0}legend{font-weight:bold}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid #9db2b8;text-align:center;padding:5px}th{background:#e9f2f2}.log{font-size:.93rem}.log th,.log td{padding:4px 3px}.row>label{flex:1 1 120px;min-width:0}input,textarea,select{font:inherit;color:inherit;border:1px solid #829da2;border-radius:4px;max-width:100%;padding:4px}label{display:block;margin:6px 0}input,textarea,select{display:block}input,textarea,.row select{width:100%}textarea{min-height:54px}.blank{border-bottom:1px solid #8fa5ac;min-height:2em}.note{font-size:.93rem}.paper-entry{min-height:2.4em}@media(max-width:480px){main{padding:8px}table{font-size:.88rem}.log{font-size:.83rem}.log th,.log td{padding:4px 2px}}
+@page{size:A4 portrait;margin:13mm}@media print{body{background:white;font-size:10.5pt;color:black}main{max-width:none;padding:0}main>:not(#worksheet),#worksheet button{display:none}#worksheet{padding:0;margin:0;border:0}#worksheet td{height:7mm}.blank{min-height:9mm}#worksheet .log th,#worksheet .log td{padding:2px}.note{font-size:10pt}}
+.write{border-bottom:1px solid #829da2;min-height:3.5em}.wide{width:64%}.chain{padding:11px;border:1px solid #93b6b8;line-height:1.9}.mark{font-weight:bold;color:#13505a}#worksheet td{height:2em}
+@media print{#worksheet td{height:7.7mm}.write{min-height:13mm}.wide{height:15mm!important}}[hidden]{display:none!important}</style></head>
+<body><main><header><p>스마트공장 7~8차시 · 7~8주</p><h1>모터와 공압 실린더의 동작 검증</h1><p>상자를 옮기는 모터와 이를 옆으로 미는 실린더의 움직임을 먼저 예상하고, 정상 모형과 도착이 늦어진 모형을 같은 시각에 비교하세요.</p><nav aria-label="자료 이동"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav><p class="note"><a href="index.html">과목 홈</a> · <a href="io-check.html">이전 수업 · 입출력 대응표</a></p></header>
+<section id="slides"><h2>설명 슬라이드</h2><div class="slide" aria-live="polite"><h3 id="heading"></h3><p id="bodyText"></p><p id="ask"></p></div><nav aria-label="슬라이드 이동"><button type="button" id="prev">이전 슬라이드</button><span id="position"></span><button type="button" id="next">다음 슬라이드</button></nav></section>
+<section id="worksheet"><h2>모터와 공압 실린더의 동작 검증 학습지</h2><p>스마트공장 7~8차시 · 7~8주　반 ______　번호 ______　이름 __________</p><p>같은 시각에 기동하는 두 모형에서 모터와 실린더의 움직임을 비교합니다. 도착 입력 0은 미감지, 1은 감지입니다. 먼저 첫 예상 칸을 작성한 뒤 화면을 한 시점씩 재생하세요.</p><table><tr><th>7주 · 재생 전 첫 예상과 이유</th><td class="wide"></td></tr><tr><th>재생 후 실제 순서</th><td></td></tr></table><table><tr><th>시각</th><th>정상 · 도착/모터/실린더</th><th>지연 · 도착/모터/실린더</th></tr><tr><th>0초</th><td></td><td></td></tr><tr><th>1초</th><td></td><td></td></tr><tr><th>2초</th><td></td><td></td></tr><tr><th>3초</th><td></td><td></td></tr><tr><th>4초</th><td></td><td></td></tr><tr><th>5초</th><td></td><td></td></tr></table><p class="write">8주 · 두 기록이 처음 달라진 시각과 그때의 도착 입력</p><p class="write">정상 및 지연 모형의 전진 시작 시각과 차이</p><p class="write">도착 전 대기한 이유와 감지 뒤 달라진 동작. 첫 예상과 비교하세요.</p><button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제 · 모터와 공압 실린더의 동작 검증</h2><form id="form"><fieldset><legend>제출자</legend><div class="row"><label>반<input name="cls" required maxlength="30"></label><label>번호<input name="num" required maxlength="15"></label><label>이름<input name="student" required maxlength="30"></label></div></fieldset>
+<fieldset><legend>7주 · 재생 전 첫 예상</legend><label>도착이 늦어지면 모터와 실린더가 어떤 순서로 움직일까요? 첫 예상과 이유를 쓰세요.<textarea id="guess" name="guess" required maxlength="400"></textarea></label><button id="lock" type="button">예상 확정하고 모형 열기</button><span id="lockStatus" role="status"></span></fieldset><div id="model" hidden><h3>모형 관찰 기록</h3><p>1초에 두 모형의 컨베이어가 함께 출발합니다. 한 모형에서는 상자가 검사 위치에 늦게 도착합니다. 도착 입력은 0(미감지), 1(감지)로 읽습니다.</p><div id="liveLog" class="record" aria-live="polite"></div><nav aria-label="기록 이동"><button type="button" id="back">이전 시점</button><span id="step"></span><button type="button" id="forward">다음 시점</button></nav></div>
+<fieldset><legend>관찰 결과와 근거</legend><label>7주 · 모터와 실린더에서 관찰한 동작 순서<textarea required maxlength="600" name="observed"></textarea></label>
+<label>8주 · 처음 달라진 시각과 그때의 두 모형 도착 입력<textarea required maxlength="600" name="diff"></textarea></label>
+<label>두 모형에서 실린더가 전진을 시작한 시각과 시간 차<textarea required maxlength="600" name="times"></textarea></label>
+<label>지연 모형이 대기한 이유와 감지 후 일어난 동작을 첫 예상과 비교하세요.<textarea required maxlength="600" name="reason"></textarea></label></fieldset>
+<p>모든 시점을 확인하고 작성한 답안을 파일로 내려받아 선생님이 안내한 곳에 제출하세요.</p><button class="save" type="submit">답안 파일 내려받기</button><p id="status" role="status"></p></form></section></main>
+<script>
+const deck = [["7주 · 두 구동기의 움직임","모터의 회전은 컨베이어 벨트를 움직입니다. 공압 실린더는 압축 공기를 이용해 피스톤을 직선으로 움직입니다. 이 가상 라인은 상자를 검사 위치까지 실어 나른 뒤 옆으로 밉니다.","상자가 아직 이동 중이면 실린더의 전진을 허용해도 될까요?"],["7주 · 신호와 실제 관찰 구분","기동 요청, 모터가 움직이는 관찰값, 상자가 기준 위치에 왔다는 센서 입력은 서로 다른 정보입니다. 이 모형은 센서가 상자 도착을 확인하면 모터를 멈추고 실린더 전진을 시작합니다.","이동 중·전진 중·전진 끝 중 어느 표현이 움직임의 시작을 가리킬까요?"],["8주 · 같은 시각에 두 모형 관찰","두 모형의 기동 시각은 같고 상자가 이동하는 데 걸리는 시간만 다릅니다. 한 시점씩 이동하며 두 모형에서 최초로 다른 값이 나온 시각을 기록하세요.","두 모형에서 모터가 같은 시각에 시작하면 피스톤도 같은 시각에 출발할까요?"],["8주 · 첫 예상 고쳐 설명하기","예상과 관찰이 같으면 이를 지지하는 시각을, 다르면 바뀐 시각과 판단을 바꾼 입력을 적습니다. 감지 전의 대기와 감지 후의 후속 동작을 나란히 기록하세요.","지연된 모형에서 실린더가 대기하는 이유를 두 열의 값으로 설명하세요."]];
+const records = [[["정상","0초",0,"정지","대기"],["지연","0초",0,"정지","대기"]],[["정상","1초",0,"회전","대기"],["지연","1초",0,"회전","대기"]],[["정상","2초",1,"정지","전진 중"],["지연","2초",0,"회전","대기"]],[["정상","3초",1,"정지","전진 끝"],["지연","3초",0,"회전","대기"]],[["정상","4초",1,"정지","전진 끝"],["지연","4초",1,"정지","전진 중"]],[["정상","5초",1,"정지","전진 끝"],["지연","5초",1,"정지","전진 끝"]]];
+const headers = ["모형","시각","도착 입력","모터","실린더"];
+const toolKey = 'actuator', taskName = '모터와 공압 실린더의 동작 검증';
+const el=id=>document.getElementById(id),form=el('form');
+let slide=0;
+function drawSlide(){const [title,text,ask]=deck[slide];el('heading').textContent=title;el('bodyText').textContent=text;el('ask').textContent=ask;el('prev').disabled=slide===0;el('next').disabled=slide===deck.length-1;el('position').textContent=(slide+1)+' / '+deck.length}
+el('next').onclick=()=>{slide++;drawSlide()};el('prev').onclick=()=>{slide--;drawSlide()};drawSlide();
+el('print').onclick=()=>window.print();
+const val=n=>form.elements[n].value.trim();
+let prior='',id='';
+form.onsubmit=e=>{
+ e.preventDefault();
+ for(const field of form.querySelectorAll('[required]')){if(!field.value.trim()){field.focus();el('status').textContent='빈칸을 작성하세요.';return}}
+ if(visited.size!==records.length){el('status').textContent='모형 기록을 마지막 시점까지 확인하세요.';el('forward').focus();return}
+ const answer={type:'practice-answer-v1',tool:toolKey,task:taskName,cls:val('cls'),num:val('num'),name:val('student'),answers:collect()};
+ const signature=JSON.stringify(answer);if(prior!==signature){id=crypto.randomUUID();prior=signature}answer.id=id;
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+ link.href=url;link.download=(taskName+'_'+answer.cls+'_'+answer.num+'_'+answer.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);el('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
+};
+function renderTable(host,heads,rows){
+ const table=document.createElement('table');table.className='log';const head=table.createTHead().insertRow();
+ for(const title of heads){const th=document.createElement('th');th.scope='col';th.textContent=title;head.append(th)}
+ const body=table.createTBody();for(const values of rows){const row=body.insertRow();for(const v of values)row.insertCell().textContent=v}
+ host.replaceChildren(table);
+}
+
+let step=0;
+const visited=new Set();
+function showRecord(){
+  visited.add(step);
+  renderTable(el('liveLog'),headers,records[step]);
+  el('step').textContent=(step+1)+' / '+records.length;
+  el('back').disabled=step===0;
+  el('forward').disabled=step===records.length-1;
+}
+el('back').onclick=()=>{step--;showRecord()};
+el('forward').onclick=()=>{step++;showRecord()};
+el('lock').onclick=()=>{
+  if(!val('guess')){el('lockStatus').textContent='첫 예상과 이유를 작성하세요.';el('guess').focus();return}
+  el('guess').readOnly=true;
+  el('lock').disabled=true;
+  el('lockStatus').textContent='첫 예상을 저장했습니다.';
+  el('model').hidden=false;
+  showRecord();
+};
+function collect(){
+  const answers=[];
+  answers.push('재생 전 첫 예상 · '+val('guess'));
+  const fields=[["observed","7주 · 모터와 실린더에서 관찰한 동작 순서"],["diff","8주 · 처음 달라진 시각과 그때의 두 모형 도착 입력"],["times","두 모형에서 실린더가 전진을 시작한 시각과 시간 차"],["reason","지연 모형이 대기한 이유와 감지 후 일어난 동작을 첫 예상과 비교하세요."]];
+  for(const [name,label] of fields)answers.push(label+' · '+val(name));
+  return answers;
+}
+</script></body></html>
