@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>로봇 신호와 조작·감시 화면 · 스마트공장</title>
+<style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity,.evidence-options{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide,.evidence{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.evidence p,.task-row p{margin:.35rem 0}button[aria-pressed=true],button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model svg{display:block;margin:auto;width:100%;max-width:520px;height:auto}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}.evidence-options{margin:.7rem 0}
+@page{size:A4 portrait;margin:12mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.evidence-options,.screen{display:none!important}.paper{display:block}.evidence[hidden]{display:block!important}h2{font-size:18pt}.model,.task-row,.evidence{break-inside:avoid}.model,.evidence{font-size:10pt;line-height:1.3;margin:1.5mm 0;padding:1.5mm 3mm}.model svg{width:85mm}.model table{font-size:9pt}.evidence{border:1px solid #888}.task-row{margin:2mm 0}.task-row p{font-size:10pt;margin:0}.task-row b{font-size:11pt}.write{height:6mm}p.paper{font-size:10pt;margin:1mm 0}}
+.snapshot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.4rem 0}.snapshot div{padding:.45rem;border:1px solid #aabdc3;background:white}.snapshot small,.snapshot strong{display:block}.snapshot small{font-weight:650}.snapshot strong{margin:.35em 0}.evidence table{border-collapse:collapse;width:100%;margin:.4em 0}.evidence td,.evidence th{border:1px solid #aabdc3;padding:.25em;text-align:left}#firstDraft{margin-top:.3em}.evidence b{display:block}@media(max-width:510px){.snapshot{grid-template-columns:1fr}.snapshot div{display:grid;grid-template-columns:1fr 1fr;column-gap:.5em}.snapshot small{grid-column:1/-1}.snapshot strong{margin:0}}@media print{.snapshot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}.snapshot div{display:block;padding:.5mm 1mm}.snapshot small,.snapshot strong{display:block;margin:0}.snapshot small{font-size:8pt}.snapshot strong,.snapshot div{font-size:9pt}.evidence td,.evidence th{padding:.3mm 1.5mm}.evidence table{margin:1mm 0}.evidence p{margin:.4mm 0}}</style></head><body><main><header><a href="index.html">스마트공장 홈</a><p>스마트공장 · 집중 수업 13~14차시 · 학기 편성 13~14주</p><h1>로봇 신호와 조작·감시 화면</h1><p>상자 적재 로봇의 가상 화면에서 조작 측 운전 요청과 감시 측 완료 응답을 구별하세요. 작업번호와 시각을 대조해 현재 상자의 적재가 끝났는지 판단합니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2>
+<article class="slide"><small>13차시 · 요청의 출처</small><h3>조작 화면은 무엇을 보냈을까?</h3><p>이 모형의 조작 화면은 상자 작업번호와 요청 발행 시각을 기록합니다. 요청이 접수되어도 로봇이 움직인 시각이나 적재를 끝낸 시각은 별도 응답을 읽어야 합니다.</p><p><b>요청 번호만 보이면 적재가 끝났다고 보고할 수 있을까요?</b></p></article>
+<article class="slide" hidden><small>13차시 · 상태의 순서</small><h3>한 작업만 골라 시간표 만들기</h3><p>감시 화면에 대기·동작 중·완료 상태가 차례로 들어옵니다. 기록을 섞어 놓아도 작업번호가 같은 행을 골라 요청 시각과 수신 시각을 정렬하세요.</p><p><b>직전 상자의 완료 이력이 화면에 계속 보이면 어느 번호를 비교해야 하나요?</b></p></article>
+<article class="slide" hidden><small>14차시 · 대기와 완료</small><h3>현재 상태와 최근 완료 이력 구분하기</h3><p>화면 위쪽은 현재 작업의 상태이고 아래쪽은 마지막으로 수신한 완료 기록입니다. 대기 중에도 오래된 완료 기록이 남을 수 있습니다.</p><p><b>현재 화면의 작업번호, 상태, 완료 기록 중 어떤 표시가 서로 맞아야 할까요?</b></p></article>
+<article class="slide" hidden><small>14차시 · 작업자 확인 메모</small><h3>화면의 근거를 다음 담당자에게 전달하기</h3><p>작업이 끝났다고 보고할 때에는 대상 번호, 상태, 같은 번호의 완료 시각을 함께 적습니다. 요청만 있는 기록은 대기로 남겨 추가 응답을 기다립니다. 이 페이지의 버튼은 저장된 장면을 읽는 용도입니다.</p><p><b>짝이 다른 작업의 완료 시각을 인용했다면 어느 줄을 고쳐야 하나요?</b></p></article>
+<div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="worksheet"><h2>로봇 신호와 조작·감시 화면 학습지</h2><p class="paper">스마트공장 13~14차시 · 13~14주　반 ______　번호 ______　이름 ____________</p>
+<div class="model"><b>가상 화면 기록 · 상자 적재 로봇 R-2</b><p>현재 상자는 P-17이고 직전 상자는 P-16입니다. 조작 화면의 요청 내역과 감시 화면에 수신된 로봇 상태를 비교하세요. 세 장면은 저장된 화면입니다.</p></div><div class="evidence-options" role="group" aria-label="관찰 기록"><button type="button" aria-controls="card1">대기 화면</button><button type="button" aria-controls="card2">동작 화면</button><button type="button" aria-controls="card3">완료 화면</button></div>
+<div class="evidence" id="card1"><b>A · 14:03:01</b><div class="snapshot"><div><small>조작 화면 · 발행 내역</small><strong>P-17 운전 요청</strong>14:03:00</div><div><small>감시 화면 · 현재 상태</small><strong>P-17 대기</strong>14:03:01 수신</div><div><small>최근 완료 이력</small><strong>P-16 적재 완료</strong>14:02:54 수신</div></div></div>
+<div class="evidence" id="card2"><b>B · 14:03:03</b><div class="snapshot"><div><small>조작 화면 · 발행 내역</small><strong>P-17 운전 요청</strong>14:03:00</div><div><small>감시 화면 · 현재 상태</small><strong>P-17 동작 중</strong>14:03:03 수신</div><div><small>최근 완료 이력</small><strong>P-16 적재 완료</strong>14:02:54 수신</div></div></div>
+<div class="evidence" id="card3"><b>C · 14:03:06</b><div class="snapshot"><div><small>조작 화면 · 발행 내역</small><strong>P-17 운전 요청</strong>14:03:00</div><div><small>감시 화면 · 현재 상태</small><strong>P-17 완료</strong>14:03:06 수신</div><div><small>최근 완료 이력</small><strong>P-17 적재 완료</strong>14:03:06 수신</div></div></div>
+<div class="task-row"><b>1. 조작 화면의 운전 요청</b><p>현재 상자의 번호와 요청 발행 시각, 이 표시로 알 수 있는 내용을 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>2. 감시 화면의 상태 순서</b><p>같은 작업의 대기·동작 중·완료 상태와 각각의 수신 시각을 짝지으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>3. 대기 화면의 완료 이력</b><p>A에서 보이는 완료 이력의 번호·시각을 적고 현재 작업을 완료로 볼 수 있는지 설명하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>4. 완료 화면에서 달라진 표시</b><p>C에서 현재 상태와 최근 완료 이력의 번호·시각이 어떻게 맞는지 A와 대조하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>5. 다음 단계 전 작업자 메모</b><p>다음 단계의 담당자에게 적재 완료를 보고하기 전에 볼 표시를 정하고 그 이유를 설명하세요.</p><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 로봇 신호와 조작·감시 화면</h2><a href="#worksheet">사례 기록 다시 보기</a><form id="answer" data-tool="robotpanel" data-task="스마트공장 13~14차시 · 로봇 신호와 조작·감시 화면"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>조작 화면의 운전 요청<textarea name="part1" placeholder="현재 상자의 번호와 요청 발행 시각, 이 표시로 알 수 있는 내용을 쓰세요." maxlength="600" required></textarea></label>
+<label>감시 화면의 상태 순서<textarea name="part2" placeholder="같은 작업의 대기·동작 중·완료 상태와 각각의 수신 시각을 짝지으세요." maxlength="600" required></textarea></label>
+<label>대기 화면의 완료 이력<textarea name="part3" placeholder="A에서 보이는 완료 이력의 번호·시각을 적고 현재 작업을 완료로 볼 수 있는지 설명하세요." maxlength="600" required></textarea></label>
+<label>완료 화면에서 달라진 표시<textarea name="part4" placeholder="C에서 현재 상태와 최근 완료 이력의 번호·시각이 어떻게 맞는지 A와 대조하세요." maxlength="600" required></textarea></label>
+<label>다음 단계 전 작업자 메모<textarea name="part5" placeholder="다음 단계의 담당자에게 적재 완료를 보고하기 전에 볼 표시를 정하고 그 이유를 설명하세요." maxlength="600" required></textarea></label>
+<button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form><div class="module-nav"><a href="data-route.html">앞 11~12차시 · 측정값 전달 경로</a><a href="stop-report.html">다음 15~16차시 · 공정 정지 원인 설명</a></div></section></main>
+<script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+const cardButtons = Array.from(document.querySelectorAll('[aria-controls^=card]'));
+function showCard(selected) {
+  cardButtons.forEach(button => {
+    const active = button === selected;
+    button.setAttribute('aria-pressed', String(active));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+  });
+}
+cardButtons.forEach(button => button.addEventListener('click', () => showCard(button)));
+showCard(cardButtons[0]);
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script></body></html>

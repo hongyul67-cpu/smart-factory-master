@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상자 질량값의 전달 경로</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#182d35;font:16px/1.55 "맑은 고딕",sans-serif}main{max-width:840px;margin:auto;padding:16px}section,header{background:white;border:1px solid #bfd2d5;border-radius:10px;padding:clamp(13px,3vw,26px);margin:10px 0}h1,h2,h3{margin:.25em 0 .6em;line-height:1.36}p{margin:.6em 0}a{color:#075966}nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,nav a{font:inherit;color:#124d57;background:#eef8f8;border:1px solid #72979c;border-radius:6px;padding:6px 11px;cursor:pointer}button:disabled{opacity:.5}button.save{background:#165c66;color:white}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #245b89;outline-offset:2px}.slide,.record{background:#eff6f5;border-left:4px solid #24727b;padding:12px;margin:8px 0}fieldset{border:1px solid #acbfc5;border-radius:6px;padding:11px;margin:13px 0;min-width:0}legend{font-weight:bold}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid #9db2b8;text-align:center;padding:5px}th{background:#e9f2f2}.log{font-size:.93rem}.log th,.log td{padding:4px 3px}.row>label{flex:1 1 120px;min-width:0}input,textarea,select{font:inherit;color:inherit;border:1px solid #829da2;border-radius:4px;max-width:100%;padding:4px}label{display:block;margin:6px 0}input,textarea,select{display:block}input,textarea,.row select{width:100%}textarea{min-height:54px}.blank{border-bottom:1px solid #8fa5ac;min-height:2em}.note{font-size:.93rem}.paper-entry{min-height:2.4em}@media(max-width:480px){main{padding:8px}table{font-size:.88rem}.log{font-size:.83rem}.log th,.log td{padding:4px 2px}}
+@page{size:A4 portrait;margin:13mm}@media print{body{background:white;font-size:10.5pt;color:black}main{max-width:none;padding:0}main>:not(#worksheet),#worksheet button{display:none}#worksheet{padding:0;margin:0;border:0}#worksheet td{height:7mm}.blank{min-height:9mm}#worksheet .log th,#worksheet .log td{padding:2px}.note{font-size:10pt}}
+.space{border:1px solid #9db2b8;padding:8px;min-height:4em}.line{border-bottom:1px solid #879fa5;min-height:3em}
+#worksheet table{table-layout:fixed}#worksheet td{height:2em}#worksheet th,#worksheet td{overflow-wrap:anywhere}
+.record h3{color:#14545a}.log tbody tr:nth-child(even){background:#ebf5f4}.log td:first-child{font-weight:600}
+@media print{#worksheet .space{min-height:17mm}#worksheet .line{min-height:13mm}#worksheet td{height:9mm}}
+</style></head>
+<body><main><header><p>스마트공장 11~12차시 · 학기 11~12주</p><h1>상자 질량값의 전달 경로</h1><p>상자 번호로 센서·수집장치·작업자 표시창의 기록을 맞추고, 이전 상자가 남아 있는 경우와 같은 상자의 값이 달라진 경우를 구별하세요.</p>
+<nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav>
+<p><a href="index.html">과목 홈</a> · <a href="network-link.html">이전 수업 · 포장 라인 통신망과 연결 이상</a></p></header>
+<section id="slides"><h2>설명 슬라이드</h2><div class="slide" aria-live="polite"><h3 id="heading"></h3><p id="bodyText"></p><p id="ask"></p></div>
+<nav aria-label="슬라이드 이동"><button type="button" id="prev">이전 슬라이드</button><span id="position"></span><button type="button" id="next">다음 슬라이드</button></nav></section>
+<section id="worksheet"><h2>상자 질량값의 전달 경로 학습지</h2><p>스마트공장 11~12차시 · 학기 11~12주　반 ____　번호 ____　이름 __________</p>
+<p>11주 · 상자 번호가 붙은 질량 자료가 센서에서 작업자에게 보이기까지 출처·중간 장치·도착지를 그리고 단위를 쓰세요.</p><div class="space">출처 (　　　　　) → 중간 (　　　　　) → 도착지 (　　　　　)　　단위 ______</div><p>12주 · 자료는 모두 10시 10분대입니다. 각 칸은 ‘상자 번호 / 질량(g) / 해당 장치가 갱신한 초’입니다.</p><table><tr><th>관찰 시각</th><th>질량 센서</th><th>수집장치</th><th>작업자 표시창</th></tr><tr><th>03초</th><td>A17 / 480 / 01</td><td>A17 / 480 / 02</td><td>A17 / 480 / 03</td></tr><tr><th>07초</th><td>A18 / 510 / 06</td><td>A18 / 510 / 07</td><td>A17 / 480 / 03</td></tr><tr><th>10초</th><td>A18 / 510 / 06</td><td>A18 / 510 / 07</td><td>A18 / 510 / 10</td></tr><tr><th>14초</th><td>A19 / 495 / 12</td><td>A19 / 495 / 13</td><td>A19 / 499 / 14</td></tr></table><table><tr><th>대상</th><th>수집 시각·값</th><th>해당 상자 표시 시각·값</th><th>시간 차</th></tr><tr><th>A18</th><td></td><td></td><td></td></tr><tr><th>A19</th><td></td><td></td><td></td></tr></table><p class="line">07초에 값이 달라 보이는 까닭. 각 장치에 보인 상자 번호로 설명하세요.</p><p class="line">14초에 같은 상자의 두 기록 간 값 차이와 짝에게 남길 확인 사항</p><button type="button" id="print">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제 · 상자 질량값의 전달 경로</h2><p>시각은 모두 10시 10분대입니다. 각 칸은 그 순간 장치가 가진 최신 상자 기록이며, 시각 열은 해당 장치가 그 기록으로 바뀐 순간입니다. 센서·수집·표시의 단위는 모두 g입니다.</p>
+<div class="record" aria-live="polite"><h3 id="event"></h3><div id="liveLog"></div></div>
+<nav aria-label="자료 이동"><button type="button" id="back">이전 기록</button><span id="step"></span><button type="button" id="forward">다음 기록</button></nav>
+<form id="form"><fieldset><legend>제출자</legend><div class="row"><label>반<input required name="cls" maxlength="30"></label><label>번호<input required name="num" maxlength="15"></label><label>이름<input required name="student" maxlength="30"></label></div></fieldset>
+<fieldset><legend>11주 · 측정값 전달 경로</legend><label>질량값을 만든 장치, 중간에 저장한 장치, 작업자가 보는 도착지를 화살표로 잇고 단위를 쓰세요.<textarea name="route" maxlength="600" required></textarea></label></fieldset>
+<fieldset><legend>12주 · A18 시각 대조</legend><label>A18의 질량, 수집 시각, 같은 상자의 첫 표시 시각, 둘 사이의 시간 차를 적으세요.<textarea name="times" maxlength="600" required></textarea></label></fieldset>
+<fieldset><legend>07초 · 이전 상자의 값</legend><label>07초의 수집장치와 표시창에 각각 어느 번호와 값이 남았나요? 10초의 기록을 이용해 차이를 설명하세요.<textarea name="stale" maxlength="600" required></textarea></label></fieldset>
+<fieldset><legend>14초 · 같은 번호의 값 차이</legend><label>A19의 수집·표시 시각과 두 값을 쓰고, 수집값에 비해 표시값이 얼마나 다른지 계산하세요.<textarea name="difference" maxlength="600" required></textarea></label></fieldset>
+<fieldset><legend>인계 기록</legend><label>A18의 표시 지연과 A19의 값 차이를 구별해 짝에게 설명하고, 다시 대조할 장치와 기록을 적으세요.<textarea name="note" maxlength="600" required></textarea></label></fieldset>
+<p>각 관찰 기록을 확인한 뒤 답안을 내려받아 선생님이 안내한 곳에 제출하세요.</p><button type="submit" class="save">답안 파일 내려받기</button><p id="status" role="status"></p></form></section></main>
+<script>
+const deck=[["11주 · 질량값의 출처","상자가 저울 위에 오면 질량 센서가 상자 번호와 질량을 함께 남깁니다. 이 모형의 단위는 그램(g)입니다. 센서가 읽은 시각과 다른 장치가 받은 시각은 서로 다를 수 있습니다.","다른 상자의 값이 우연히 같으면 숫자만으로 두 기록을 연결할 수 있을까요?"],["11주 · 중간 기록과 도착지","수집장치는 센서 자료를 받아 저장하고, 작업자 표시창은 자료를 다시 받아 표시합니다. 아래 자료에서는 장치가 자기 기록을 바꾼 시각을 각각 보여 줍니다.","센서 기록과 표시창 기록 사이를 확인할 때 어느 장치를 거쳐야 하나요?"],["12주 · 같은 상자의 시간 차","한 화면에서 세 장치의 최신 상자가 다를 수 있습니다. 표시 지연은 같은 상자 번호가 처음 표시된 시각에서 그 상자를 수집한 시각을 빼서 계산합니다.","서로 다른 상자 번호의 시각을 빼면 어떤 문제가 생길까요?"],["12주 · 갱신 지연과 값 차이","이전 상자의 값이 남아 있다가 새 번호와 새 값으로 바뀌면 갱신 지연을 살핍니다. 같은 번호가 이미 표시됐는데 값이 다르면 두 기록 사이의 값 차이도 남겨야 합니다.","기록만으로 센서·수집·표시 중 어디가 실제 고장인지 확정할 수 있나요?"]];
+const headers=["장치","상자 번호","질량(g)","기록 시각"];
+const records=[["03초 · 이전 상자 표시 완료",[["질량 센서","A17",480,"01초"],["수집장치","A17",480,"02초"],["작업자 표시창","A17",480,"03초"]]],["07초 · 다음 상자 수집 직후",[["질량 센서","A18",510,"06초"],["수집장치","A18",510,"07초"],["작업자 표시창","A17",480,"03초"]]],["10초 · 표시창 갱신",[["질량 센서","A18",510,"06초"],["수집장치","A18",510,"07초"],["작업자 표시창","A18",510,"10초"]]],["14초 · 세 번째 상자 표시",[["질량 센서","A19",495,"12초"],["수집장치","A19",495,"13초"],["작업자 표시창","A19",499,"14초"]]]];
+const fields=[["route","11주 · 측정값 전달 경로"],["times","12주 · A18 시각 대조"],["stale","07초 · 이전 상자의 값"],["difference","14초 · 같은 번호의 값 차이"],["note","인계 기록"]];
+const toolKey='dataroute',taskName='상자 질량값의 전달 경로';
+const el=id=>document.getElementById(id),form=el('form');
+let slide=0;
+function drawSlide(){const [title,text,ask]=deck[slide];el('heading').textContent=title;el('bodyText').textContent=text;el('ask').textContent=ask;el('prev').disabled=slide===0;el('next').disabled=slide===deck.length-1;el('position').textContent=(slide+1)+' / '+deck.length}
+el('next').onclick=()=>{slide++;drawSlide()};el('prev').onclick=()=>{slide--;drawSlide()};drawSlide();
+el('print').onclick=()=>window.print();
+const val=n=>form.elements[n].value.trim();
+let prior='',id='';
+form.onsubmit=e=>{
+ e.preventDefault();
+ for(const field of form.querySelectorAll('[required]')){if(!field.value.trim()){field.focus();el('status').textContent='빈칸을 작성하세요.';return}}
+ if(visited.size!==records.length){el('status').textContent='모형 기록을 마지막 시점까지 확인하세요.';el('forward').focus();return}
+ const answer={type:'practice-answer-v1',tool:toolKey,task:taskName,cls:val('cls'),num:val('num'),name:val('student'),answers:collect()};
+ const signature=JSON.stringify(answer);if(prior!==signature){id=crypto.randomUUID();prior=signature}answer.id=id;
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+ link.href=url;link.download=(taskName+'_'+answer.cls+'_'+answer.num+'_'+answer.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);el('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
+};
+function renderTable(host,heads,rows){
+ const table=document.createElement('table');table.className='log';const head=table.createTHead().insertRow();
+ for(const title of heads){const th=document.createElement('th');th.scope='col';th.textContent=title;head.append(th)}
+ const body=table.createTBody();for(const values of rows){const row=body.insertRow();for(const v of values)row.insertCell().textContent=v}
+ host.replaceChildren(table);
+}
+
+const visited=new Set();
+let step=0;
+function showRecord(){
+  visited.add(step);
+  const [title,rows]=records[step];
+  el('event').textContent=title;
+  renderTable(el('liveLog'),headers,rows);
+  el('step').textContent=(step+1)+' / '+records.length;
+  el('back').disabled=step===0;
+  el('forward').disabled=step===records.length-1;
+}
+el('back').onclick=()=>{step--;showRecord()};
+el('forward').onclick=()=>{step++;showRecord()};
+showRecord();
+function collect(){return fields.map(([name,title])=>title+' · '+val(name))}
+</script></body></html>
