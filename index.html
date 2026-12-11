@@ -153,6 +153,7 @@
   </div>
   <details class="course-materials" open><summary>차시별 수업 자료</summary>
   <nav aria-label="차시별 수업 자료" style="display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0">
+    <a class="tab" style="text-decoration:none" href="https://hongyul67-cpu.github.io/links-master/semester/smart-factory.html">17주 수업·인쇄 자료</a>
     <a class="tab" style="text-decoration:none" href="hazard-flow.html">1~2차시 위험 지점과 정보 흐름</a>
     <a class="tab" style="text-decoration:none" href="sensor-lab.html">3~4차시 센서 선정 수업</a>
     <a class="tab" style="text-decoration:none" href="io-check.html">5~6차시 입출력 대응표</a>
@@ -935,7 +936,7 @@ $('#hdSub').textContent = CH.length
   ? `배우기 ${CH.length}챕터 · 개념 ${CH.reduce((n,ch)=>n+cards(ch),0)}장 · 게임 ${GAMES.length}종`
     + ((window.LESSON||[]).length ? ` · 슬라이드 ${LESSON.length}장` : '')
   : '내용을 불러오지 못했습니다';
-render('learn');
+render(location.hash==='#board' ? 'board' : 'learn');
 </script>
 
 <!-- 공용 위젯 — 순서 그대로 두세요 (규약 1 · 3 · 3-1) -->

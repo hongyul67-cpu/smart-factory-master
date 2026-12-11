@@ -17,7 +17,9 @@ fieldset{border:1px solid var(--line);margin:1rem 0;padding:.85rem;min-width:0}l
 @page{size:A4 portrait;margin:14mm}
 @media print{body,main{margin:0;padding:0;background:white;font:11pt/1.45 sans-serif;color:#000}main>:not(#worksheet),.screen{display:none!important}.paper{display:block}
 #worksheet{border:0;margin:0;padding:0}.sheet-row{margin:5mm 0;break-inside:avoid}.line{height:8mm}.sheet-row h3{margin-top:3mm}}
-</style></head><body><main>
+</style><style id="week-print">@media print{#worksheet .sheet-row .line{height:12mm;min-height:12mm}#worksheet .sheet-row{border-top:none}}</style>
+<link rel="stylesheet" href="week-class.css">
+</head><body><main>
 <header><a href="index.html">스마트공장기능사로</a><p>스마트공장 3~4차시</p><h1>포장 라인의 센서를 그대로 쓸까?</h1>
 <p>3차시에는 무게 검사 조건을, 4차시에는 출구 통과 조건을 검토합니다. 짝과 고르는 사람·근거를 확인하는 사람을 바꾸고 각자 선정서를 제출하세요.</p>
 <nav class="jump" aria-label="수업 자료"><a href="#slides">수업 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">학생 파일 과제</a></nav></header>
@@ -25,7 +27,7 @@ fieldset{border:1px solid var(--line);margin:1rem 0;padding:.85rem;min-width:0}l
 <div class="deck" aria-live="polite"><small id="pageNo"></small><h3 id="slideTitle"></h3><p id="slideBody"></p><strong id="slideAsk"></strong></div>
 <div class="controls"><button type="button" id="prev">이전 장</button><button type="button" id="next">다음 장</button></div></section>
 <section id="worksheet" tabindex="-1"><h2>포장 라인 센서 선정 학습지</h2>
-<p class="paper">3~4차시　반 ______________　번호 ______　이름 __________________</p>
+<p class="paper">3~4차시 · 3~4주　반 ______________　번호 ______　이름 __________________</p>
 <p>현재 저울판의 로드셀은 0~10 kg 범위에서 2 kg 상자의 무게를 잽니다. 후보는 기존 로드셀과 출구의 투과형 광센서입니다.</p>
 <div id="paperCases"></div><button class="screen" type="button" id="printSheet">빈 학습지 A4 인쇄</button></section>
 <section id="assignment" tabindex="-1"><h2>학생 파일 과제</h2><p>현재 저울판의 측정 범위는 0~10 kg입니다. 조건마다 센서와 이유를 먼저 확정하세요. 모형의 관찰 기록을 읽은 뒤 최종 선택과 근거를 적습니다.</p>
@@ -39,10 +41,10 @@ fieldset{border:1px solid var(--line);margin:1rem 0;padding:.85rem;min-width:0}l
 const {options,cases}=window.SF_SENSOR_PAIR;
 const el=id=>document.getElementById(id);
 const slides=[
-  ['3차시 · 검사할 것은 무엇인가','상자의 무게는 kg 값으로 기록합니다. 물체가 한 지점을 지났는지는 그 지점의 상태가 바뀌는 순간으로 기록합니다.','짝에게 검사할 양과 검사가 이루어지는 위치를 한 문장으로 말해 봅시다.'],
-  ['3차시 · 무게와 측정 범위','저울판에 놓인 물체의 힘을 받으면 로드셀의 신호가 바뀝니다. 저울은 그 신호를 보정해 kg으로 표시합니다. 선정할 때는 예상 무게가 기기 범위 안에 있는지 확인합니다.','학습지 조건 1의 측정 범위와 새 상자 무게를 표시하고 첫 선택을 확정하세요.'],
-  ['4차시 · 한 지점을 지난 순간','투과형 광센서는 빛을 보내는 발광부와 받는 수광부가 마주 봅니다. 불투명한 물체가 사이를 지나면 수광부에 도달하는 빛이 달라집니다.','짝의 역할을 바꾸세요. 조건 2에서 관찰할 위치와 기록해야 할 변화를 찾아보세요.'],
-  ['4차시 · 판단을 검토하고 제출하기','두 조건에서 첫 선택과 모형 기록을 나란히 읽습니다. 처음 판단을 유지하거나 수정한 이유에 측정값 또는 상태 변화 한 가지를 인용하세요.','내 근거만 읽은 짝이 검사 목적과 위치를 알아낼 수 있는지 확인하고 파일을 제출하세요.']
+  ['3주 · 검사할 것은 무엇인가','상자의 무게는 kg 값으로 기록합니다. 물체가 한 지점을 지났는지는 그 지점의 상태가 바뀌는 순간으로 기록합니다.','짝에게 검사할 양과 검사가 이루어지는 위치를 한 문장으로 말해 봅시다.'],
+  ['3주 · 무게와 측정 범위','저울판에 놓인 물체의 힘을 받으면 로드셀의 신호가 바뀝니다. 저울은 그 신호를 보정해 kg으로 표시합니다. 선정할 때는 예상 무게가 기기 범위 안에 있는지 확인합니다.','학습지 조건 1의 측정 범위와 새 상자 무게를 표시하고 첫 선택을 확정하세요.'],
+  ['4주 · 한 지점을 지난 순간','투과형 광센서는 빛을 보내는 발광부와 받는 수광부가 마주 봅니다. 불투명한 물체가 사이를 지나면 수광부에 도달하는 빛이 달라집니다.','짝의 역할을 바꾸세요. 조건 2에서 관찰할 위치와 기록해야 할 변화를 찾아보세요.'],
+  ['4주 · 판단을 검토하고 제출하기','두 조건에서 첫 선택과 모형 기록을 나란히 읽습니다. 처음 판단을 유지하거나 수정한 이유에 측정값 또는 상태 변화 한 가지를 인용하세요.','내 근거만 읽은 짝이 검사 목적과 위치를 알아낼 수 있는지 확인하고 파일을 제출하세요.']
 ];
 let page=0;
 function showSlide(){
@@ -102,4 +104,4 @@ el('saveForm').onsubmit=event=>{
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
   el('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
 };
-</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script><script src="handout/m2.js"></script><script src="week-class.js"></script></body></html>
