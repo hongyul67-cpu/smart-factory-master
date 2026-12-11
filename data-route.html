@@ -7,7 +7,9 @@
 #worksheet table{table-layout:fixed}#worksheet td{height:2em}#worksheet th,#worksheet td{overflow-wrap:anywhere}
 .record h3{color:#14545a}.log tbody tr:nth-child(even){background:#ebf5f4}.log td:first-child{font-weight:600}
 @media print{#worksheet .space{min-height:17mm}#worksheet .line{min-height:13mm}#worksheet td{height:9mm}}
-</style></head>
+</style><style id="week-print">@media print{#worksheet .space{min-height:36mm}#worksheet .line{min-height:27mm}#worksheet td{height:14mm}}</style>
+<link rel="stylesheet" href="week-class.css">
+</head>
 <body><main><header><p>스마트공장 11~12차시 · 학기 11~12주</p><h1>상자 질량값의 전달 경로</h1><p>상자 번호로 센서·수집장치·작업자 표시창의 기록을 맞추고, 이전 상자가 남아 있는 경우와 같은 상자의 값이 달라진 경우를 구별하세요.</p>
 <nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav>
 <p><a href="index.html">과목 홈</a> · <a href="network-link.html">이전 수업 · 포장 라인 통신망과 연결 이상</a></p></header>
@@ -69,4 +71,4 @@ el('back').onclick=()=>{step--;showRecord()};
 el('forward').onclick=()=>{step++;showRecord()};
 showRecord();
 function collect(){return fields.map(([name,title])=>title+' · '+val(name))}
-</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script><script src="handout/m6.js"></script><script src="week-class.js"></script></body></html>
