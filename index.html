@@ -936,7 +936,10 @@ $('#hdSub').textContent = CH.length
   ? `배우기 ${CH.length}챕터 · 개념 ${CH.reduce((n,ch)=>n+cards(ch),0)}장 · 게임 ${GAMES.length}종`
     + ((window.LESSON||[]).length ? ` · 슬라이드 ${LESSON.length}장` : '')
   : '내용을 불러오지 못했습니다';
-render(location.hash==='#board' ? 'board' : 'learn');
+render('learn');
+window.addEventListener('DOMContentLoaded', () => {
+  if (location.hash === '#board') render('board');
+});
 </script>
 
 <!-- 공용 위젯 — 순서 그대로 두세요 (규약 1 · 3 · 3-1) -->

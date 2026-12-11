@@ -49,7 +49,7 @@ const slides=[
 let page=0;
 function showSlide(){
   const [title,body,ask]=slides[page];
-  el('pageNo').textContent=(page+1)+' / '+slides.length;
+  el('pageNo').textContent=slides[page][0].split(' · ')[0]+' · '+(page+1)+' / '+slides.length;
   el('slideTitle').textContent=title;el('slideBody').textContent=body;el('slideAsk').textContent=ask;
   el('prev').disabled=page===0;el('next').disabled=page===slides.length-1;
 }

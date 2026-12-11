@@ -44,7 +44,7 @@
   source.append(' → ' + data.lecture + ' · 이번 주 ' + data.slide);
   const sample = put(practice, 'div', '', 'wk-demo');
   put(sample, 'strong', '시범 · ' + data.model[0]);
-  put(sample, 'p', data.model[1]);
+  put(sample, 'p', data.model[1].replace('｜', ' → '));
   const [question, a, b, correct, feedback] = data.quiz;
   const quiz = put(practice, 'div', '', 'wk-quiz');
   put(quiz, 'h3', question);
