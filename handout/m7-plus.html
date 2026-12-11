@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13주 유인물 · 모듈 7 보충지 · 앞면 기초와 뒷면 심화 · 스마트공장</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>
+.hd-page .hd-lines i{height:10mm}
+.hd-page .hd-ex td,.hd-page .hd-ex th{height:9mm;border-block:none;border-inline:.3mm solid #647785}
+.hd-page .hd-foot{border-top:0;border-left:1mm solid #385368;padding:.8mm 2mm}
+.hd-page .hd-ref td,.hd-page .hd-ref th{padding:1.1mm 1.6mm}
+@media print,screen and (min-width:821px){
+ .hd-page{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:17mm}
+ .hd-page>*{flex-shrink:0}
+}
+@media screen and (max-width:820px){.hd-bar{position:static}.hd-ref table{min-width:320px}.hd-page .hd-ref{max-width:100%}}
+</style></head><body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../robot-panel.html?w=13#slides">13주 수업 슬라이드</a><a href="../robot-panel.html?w=13#practice">시범·연습</a><a href="w13.html">기본 유인물</a><a href="../robot-panel.html?w=13#assignment">파일 과제</a><a href="https://hongyul67-cpu.github.io/links-master/semester/smart-factory.html#w13">17주 작업표</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">스마트공장 · 13주(25~26차시) · 모듈 7 · 보충지 앞면 · 기초</p>
+<h1>조작 화면과 감시 화면 나누기</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 슬라이드</b> 1~2장 조작 화면은 무엇을 보냈을까? · 배우기 ⑨ HMI 프로그램 개발 / HMI 란<br><b>이어받기</b> 12주에 A17과 A18을 구별했듯 현재 작업 P-17만 먼저 찾으세요.</p>
+<section class="hd-ref"><p class="hd-cap">받는 자료 · 조작 화면과 감시 화면 나누기 (가상 기록)</p>
+<table><tr><th>번호</th><th>화면</th><th>상태</th><th>시각</th></tr><tr><th>M2</th><td>조작</td><td>운전 요청</td><td>10:00:01</td></tr><tr><th>M2</th><td>감시</td><td>대기</td><td>10:00:02</td></tr><tr><th>M2</th><td>감시</td><td>동작 중</td><td>10:00:04</td></tr><tr><th>M2</th><td>감시</td><td>완료</td><td>10:00:08</td></tr></table></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>세 상태에 공통인 작업번호는? <em class="hd-kind">찾기</em></h2><div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">2</span>조작과 감시 화면을 요청·상태에 연결하세요. <em class="hd-kind">짝짓기</em></h2><div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">3</span>완료를 받은 시각에 동그라미 하세요. <em class="hd-kind">표시</em></h2><div class="hd-lines"><i></i></div></section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>시각으로 두 상태를 비교합니다. <em class="hd-kind">예제</em></h2><table><tr><th style="width:35mm">L7 · 대기 01초</th><td>04초에 동작 중을 받으면 04−01=3초 뒤에 상태가 바뀐 것이 보인다.</td></tr></table></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>M2의 대기와 동작 중 수신은 몇 초 차이인가요? <em class="hd-kind">따라 풀기</em></h2><div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>M2의 요청과 완료 수신은 몇 초 차이인가요? <em class="hd-kind">따라 풀기</em></h2><div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>동작 중 화면에서 지금 보고할 수 있는 상태와 더 기다려야 할 기록을 쓰세요. <em class="hd-kind">혼자 풀기</em></h2><div class="hd-lines"><i></i><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>04초에 요청이 새로 발행됐나요? <em class="hd-kind">확인</em></h2><div class="hd-lines"><i></i></div></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 보충지는 보관합니다. 기본 유인물에서 5번→1번 「조작 화면의 운전 요청」, 6번→2번 「감시 화면의 상태 순서」를 표시한 카드를 보관합니다.</p><p><b>다음 단계</b> 뒤집어 심화 사례를 풀어 보세요.</p></footer>
+</article>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">스마트공장 · 14주(27~28차시) · 모듈 7 · 보충지 뒷면 · 심화</p>
+<h1>이전 작업 기록이 뒤늦게 도착한 경우</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 슬라이드</b> 3~4장 현재 상태와 최근 완료 이력 구분하기 · 배우기 ⑨ HMI 프로그램 개발 / 화면을 만들 때 지키는 것<br><b>이어받기</b> 13주 카드에서 요청 번호와 완료 시각을 찾아 표의 각 장면과 대조하세요.</p>
+<section class="hd-ref"><p class="hd-cap">받는 자료 · 이전 작업 기록이 뒤늦게 도착한 경우 (가상 기록)</p>
+<table><tr><th>받은 시각</th><th>작업</th><th>내용</th><th>보낸 시각</th></tr><tr><th>09:01:04</th><td>R8</td><td>완료</td><td>09:01:04</td></tr><tr><th>09:01:05</th><td>R9</td><td>대기</td><td>09:01:05</td></tr><tr><th>09:01:06</th><td>R8</td><td>완료 재전송</td><td>09:01:04</td></tr><tr><th>09:01:07</th><td>R9</td><td>동작 중</td><td>09:01:07</td></tr></table></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>두 번 나타난 완료 번호는? <em class="hd-kind">찾기</em></h2><div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">2</span>R9의 상태를 수신 시각과 이으세요. <em class="hd-kind">짝짓기</em></h2><div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">3</span>재전송 행을 표시하세요. <em class="hd-kind">표시</em></h2><div class="hd-lines"><i></i></div></section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>두 시각을 구분합니다. <em class="hd-kind">예제</em></h2><table><tr><th style="width:35mm">R7 전송 02초</th><td>05초에 수신한 같은 번호의 차이는 3초다. 화면에 늦게 나타나도 원래 작업번호를 쓴다.</td></tr></table></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>R8 재전송 행에서 두 시각의 차이를 구하세요. <em class="hd-kind">따라 풀기</em></h2><div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>R9의 마지막 상태와 수신 시각은? <em class="hd-kind">따라 풀기</em></h2><div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>“06초에 R9 완료”라는 인계 내용을 재검토하고 보류할 이유를 설명하세요. <em class="hd-kind">혼자 풀기</em></h2><div class="hd-lines"><i></i><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>R8 완료 두 줄은 작업 두 건인가요? <em class="hd-kind">확인</em></h2><div class="hd-lines"><i></i></div></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 보충지는 보관합니다. 기본 유인물에서 5번→3번 「대기 화면의 완료 이력」, 6번→4번 「완료 화면에서 달라진 표시」, 7번→5번 「다음 단계 전 작업자 메모」로 제출합니다.</p><p><b>다음 단계</b> 15주에는 이전 이력과 현재 신호를 구별해 정지한 구간을 좁힙니다.</p></footer>
+</article>
+</body></html>
