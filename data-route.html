@@ -34,7 +34,8 @@ const records=[["03초 · 이전 상자 표시 완료",[["질량 센서","A17",4
 const fields=[["route","11주 · 측정값 전달 경로"],["times","12주 · A18 시각 대조"],["stale","07초 · 이전 상자의 값"],["difference","14초 · 같은 번호의 값 차이"],["note","인계 기록"]];
 const toolKey='dataroute',taskName='상자 질량값의 전달 경로';
 const el=id=>document.getElementById(id),form=el('form');
-let slide=0;
+const requestedWeek = new URLSearchParams(location.search).get('w');
+let slide = Math.max(0, deck.findIndex(([title]) => title.startsWith(requestedWeek + '주 ·')));
 function drawSlide(){const [title,text,ask]=deck[slide];el('heading').textContent=title;el('bodyText').textContent=text;el('ask').textContent=ask;el('prev').disabled=slide===0;el('next').disabled=slide===deck.length-1;el('position').textContent=(slide+1)+' / '+deck.length}
 el('next').onclick=()=>{slide++;drawSlide()};el('prev').onclick=()=>{slide--;drawSlide()};drawSlide();
 el('print').onclick=()=>window.print();

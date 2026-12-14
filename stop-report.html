@@ -44,7 +44,8 @@ function showSlide(index) {
 }
 prev.addEventListener('click', () => showSlide(current - 1));
 next.addEventListener('click', () => showSlide(current + 1));
-showSlide(0);
+const requestedWeek = new URLSearchParams(location.search).get('w');
+showSlide(Math.max(0, slides.findIndex(slide => slide.querySelector('small').textContent.split(' · ').includes(requestedWeek + '주'))));
 
 const cardButtons = Array.from(document.querySelectorAll('[aria-controls^=card]'));
 function showCard(selected) {

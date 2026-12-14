@@ -34,7 +34,8 @@ const records=[["정상 · 09:00:01",[["제어기 출력","101","09:00:01"],["�
 const fields=[["path","9주 · 장치 연결도"],["scope","10주 · 수신 중단 범위"],["caseA","사례 가 · 첫 확인"],["caseB","사례 나 · 첫 확인"],["order","확인 순서"]];
 const toolKey='netlink',taskName='포장 라인 통신망과 연결 이상';
 const el=id=>document.getElementById(id),form=el('form');
-let slide=0;
+const requestedWeek = new URLSearchParams(location.search).get('w');
+let slide = Math.max(0, deck.findIndex(([title]) => title.startsWith(requestedWeek + '주 ·')));
 function drawSlide(){const [title,text,ask]=deck[slide];el('heading').textContent=title;el('bodyText').textContent=text;el('ask').textContent=ask;el('prev').disabled=slide===0;el('next').disabled=slide===deck.length-1;el('position').textContent=(slide+1)+' / '+deck.length}
 el('next').onclick=()=>{slide++;drawSlide()};el('prev').onclick=()=>{slide--;drawSlide()};drawSlide();
 el('print').onclick=()=>window.print();

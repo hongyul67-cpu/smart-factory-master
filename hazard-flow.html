@@ -24,7 +24,8 @@ const stages=["중량 검사","공급 컨베이어","적재","실린더 밀어�
 const devices=["B1 광전 센서","Y1 공압 실린더","B2 전진 끝 리밋 스위치","M1 컨베이어 모터","M2 테이핑 모터","W1 로드셀"];
 const toolKey="hazardflow",taskName="스마트공장 포장 라인 위험 지점과 정보 흐름";
 const el=id=>document.getElementById(id),form=el('form');
-let slide=0;
+const requestedWeek = new URLSearchParams(location.search).get('w');
+let slide = Math.max(0, deck.findIndex(([title]) => title.startsWith(requestedWeek + '주 ·')));
 function drawSlide(){const [title,text,ask]=deck[slide];el('heading').textContent=title;el('bodyText').textContent=text;el('ask').textContent=ask;el('prev').disabled=slide===0;el('next').disabled=slide===deck.length-1;el('position').textContent=(slide+1)+' / '+deck.length}
 el('next').onclick=()=>{slide++;drawSlide()};el('prev').onclick=()=>{slide--;drawSlide()};drawSlide();
 el('print').onclick=()=>window.print();

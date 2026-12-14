@@ -46,7 +46,8 @@ const slides=[
   ['4주 · 한 지점을 지난 순간','투과형 광센서는 빛을 보내는 발광부와 받는 수광부가 마주 봅니다. 불투명한 물체가 사이를 지나면 수광부에 도달하는 빛이 달라집니다.','짝의 역할을 바꾸세요. 조건 2에서 관찰할 위치와 기록해야 할 변화를 찾아보세요.'],
   ['4주 · 판단을 검토하고 제출하기','두 조건에서 첫 선택과 모형 기록을 나란히 읽습니다. 처음 판단을 유지하거나 수정한 이유에 측정값 또는 상태 변화 한 가지를 인용하세요.','내 근거만 읽은 짝이 검사 목적과 위치를 알아낼 수 있는지 확인하고 파일을 제출하세요.']
 ];
-let page=0;
+const requestedWeek = new URLSearchParams(location.search).get('w');
+let page = Math.max(0, slides.findIndex(([title]) => title.startsWith(requestedWeek + '주 ·')));
 function showSlide(){
   const [title,body,ask]=slides[page];
   el('pageNo').textContent=slides[page][0].split(' · ')[0]+' · '+(page+1)+' / '+slides.length;

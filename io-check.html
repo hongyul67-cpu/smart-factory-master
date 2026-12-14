@@ -13,7 +13,8 @@
 const deck=[["5주 · 제어기를 기준으로 입출력 읽기","프로그래머블 로직 컨트롤러(PLC)는 버튼과 센서의 상태를 입력으로 읽고, 계산한 구동 명령을 출력으로 보냅니다. 이 수업의 주소에서 I는 입력, Q는 출력입니다.","모터를 돌리라는 명령과 모터가 도는 것을 감지한 신호는 각각 어느 방향으로 이동할까요?"],["5주 · 현장 사건과 주소 대응","이 연습 모형의 I0.0, I0.1, I0.2와 Q0.0은 각각 한 신호를 뜻합니다. 주소 배정은 장치마다 달라질 수 있습니다. 처음 0에서 1로 바뀌는 시각을 현장 사건과 맞춰 보세요.","주소만 보고 신호 이름을 짐작하기 어려우면 어떤 시각의 자료를 대조할까요?"],["6주 · 명령 직후의 대기 읽기","명령이 나간 뒤 기계가 이동하고 센서가 감지하기까지 시간이 걸립니다. 예를 들어 2초에 이송을 요청하고 5초에 도착이 확인되면 두 사건의 시간 차는 3초입니다.","명령은 1, 확인은 0인 표본에서 무엇을 말할 수 있나요?"],["6주 · 확인한 내용과 남은 질문","모형은 한 시각의 신호를 한 줄로 기록합니다. 명령이 들어갔다는 사실과 결과가 나왔다는 사실을 각각의 신호로 설명하세요.","완료 입력이 아직 0인 기록 한 줄만 보고 고장이라고 단정할 수 있을까요?"]],headers=["시각","I0.0","I0.1","Q0.0","I0.2"],records=[["초기 대기. 입출력 모두 0.","0초",0,0,0,0],["기동 버튼을 누름. 컨베이어 운전이 시작됩니다.","1초",1,0,0,0],["버튼에서 손을 뗀 뒤 상자가 포장 위치에 도착합니다.","3초",0,1,0,0],["포장 장치에 구동 명령이 나갑니다.","4초",0,1,1,0],["포장 장치가 움직이는 중입니다.","5초",0,1,1,0],["완료 위치가 감지됩니다.","6초",0,1,1,1]];
 const toolKey="iocheck",taskName="포장 라인 입출력 대응표";
 const el=id=>document.getElementById(id),form=el('form');
-let slide=0;
+const requestedWeek = new URLSearchParams(location.search).get('w');
+let slide = Math.max(0, deck.findIndex(([title]) => title.startsWith(requestedWeek + '주 ·')));
 function drawSlide(){const [title,text,ask]=deck[slide];el('heading').textContent=title;el('bodyText').textContent=text;el('ask').textContent=ask;el('prev').disabled=slide===0;el('next').disabled=slide===deck.length-1;el('position').textContent=(slide+1)+' / '+deck.length}
 el('next').onclick=()=>{slide++;drawSlide()};el('prev').onclick=()=>{slide--;drawSlide()};drawSlide();
 el('print').onclick=()=>window.print();

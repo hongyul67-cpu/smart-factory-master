@@ -22,7 +22,8 @@ const records = [[["정상","0초",0,"정지","대기"],["지연","0초",0,"정�
 const headers = ["모형","시각","도착 입력","모터","실린더"];
 const toolKey = 'actuator', taskName = '모터와 공압 실린더의 동작 검증';
 const el=id=>document.getElementById(id),form=el('form');
-let slide=0;
+const requestedWeek = new URLSearchParams(location.search).get('w');
+let slide = Math.max(0, deck.findIndex(([title]) => title.startsWith(requestedWeek + '주 ·')));
 function drawSlide(){const [title,text,ask]=deck[slide];el('heading').textContent=title;el('bodyText').textContent=text;el('ask').textContent=ask;el('prev').disabled=slide===0;el('next').disabled=slide===deck.length-1;el('position').textContent=(slide+1)+' / '+deck.length}
 el('next').onclick=()=>{slide++;drawSlide()};el('prev').onclick=()=>{slide--;drawSlide()};drawSlide();
 el('print').onclick=()=>window.print();
