@@ -45,7 +45,8 @@ function showSlide(index) {
 prev.addEventListener('click', () => showSlide(current - 1));
 next.addEventListener('click', () => showSlide(current + 1));
 const requestedWeek = new URLSearchParams(location.search).get('w');
-showSlide(Math.max(0, slides.findIndex(slide => slide.querySelector('small').textContent.split(' · ').includes(requestedWeek + '주'))));
+const selectedSlide = Number(new URLSearchParams(location.search).get('slide')) - 1;
+showSlide(Number.isInteger(selectedSlide) && selectedSlide >= 0 && selectedSlide < slides.length ? selectedSlide : Math.max(0, slides.findIndex(slide => slide.querySelector('small').textContent.split(' · ').includes(requestedWeek + '주'))));
 
 const cardButtons = Array.from(document.querySelectorAll('[aria-controls^=card]'));
 function showCard(selected) {
@@ -97,4 +98,4 @@ firstDraft.addEventListener('input', () => {
   firstAnswer.setCustomValidity('');
 });
 firstAnswer.addEventListener('input', () => { firstDraft.value = firstAnswer.value; });
-</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script><script src="handout/m8.js"></script><script src="week-class.js"></script></body></html>
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script><script src="handout/m8.js"></script><script src="week-class.js"></script><script src="slide-sheet.js"></script></body></html>

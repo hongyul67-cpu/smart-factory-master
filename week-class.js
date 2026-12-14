@@ -31,6 +31,8 @@
   for (const w of weeks) {
     const url = new URL(location.href);
     url.searchParams.set('w', w);
+    url.searchParams.delete('slide');
+    url.searchParams.delete('sheet');
     url.hash = 'slides';
     if (w === week) put(nav, 'strong', w + '주');
     else link(nav, url, w + '주');

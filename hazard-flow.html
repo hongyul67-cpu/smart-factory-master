@@ -25,7 +25,8 @@ const devices=["B1 광전 센서","Y1 공압 실린더","B2 전진 끝 리밋 �
 const toolKey="hazardflow",taskName="스마트공장 포장 라인 위험 지점과 정보 흐름";
 const el=id=>document.getElementById(id),form=el('form');
 const requestedWeek = new URLSearchParams(location.search).get('w');
-let slide = Math.max(0, deck.findIndex(([title]) => title.startsWith(requestedWeek + '주 ·')));
+const selectedSlide = Number(new URLSearchParams(location.search).get('slide')) - 1;
+let slide = Number.isInteger(selectedSlide) && selectedSlide >= 0 && selectedSlide < deck.length ? selectedSlide : Math.max(0, deck.findIndex(([title]) => title.startsWith(requestedWeek + '주 ·')));
 function drawSlide(){const [title,text,ask]=deck[slide];el('heading').textContent=title;el('bodyText').textContent=text;el('ask').textContent=ask;el('prev').disabled=slide===0;el('next').disabled=slide===deck.length-1;el('position').textContent=(slide+1)+' / '+deck.length}
 el('next').onclick=()=>{slide++;drawSlide()};el('prev').onclick=()=>{slide--;drawSlide()};drawSlide();
 el('print').onclick=()=>window.print();
@@ -57,4 +58,4 @@ form.onsubmit=e=>{
  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
  link.href=url;link.download=(taskName+'_'+answer.cls+'_'+answer.num+'_'+answer.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);el('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
 };
-</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script><script src="handout/m1.js"></script><script src="week-class.js"></script></body></html>
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script><script src="handout/m1.js"></script><script src="week-class.js"></script><script src="slide-sheet.js"></script></body></html>
