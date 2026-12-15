@@ -369,7 +369,7 @@ function renderGames(v){
     <h3>손으로 굴려 보기</h3>
     <div class="muted">📖 배우기에서 읽은 것을 게임으로 확인합니다.
       틀려도 괜찮습니다 — 왜 그런지 그 자리에서 알려 줍니다.
-      <b>고르고 나면 다시 고를 수 없으니</b> 한 번에 정해 주세요.
+      센서와 래더는 한 번만 채점합니다. 계층 쌓기와 짝 맞추기는 다시 시도할 수 있습니다.
       결과는 계급(RP)에 합산되고, 「스마트공장기능사 필기 CBT」 도구와 점수를 같이 씁니다.</div>
   </div>`));
   const grid = el('<div class="ggrid"></div>');
@@ -468,7 +468,7 @@ function runOsi(stage){
   const L = (window.SF_OSI||[]).slice().sort((a,b)=>a.n-b.n);
   if(L.length !== 7) return stage.appendChild(el('<div class="card">자료를 불러오지 못했습니다.</div>'));
   const ROUNDS = [
-    { k:'name', t:'1판 · 계층 이름', hint:'계층 이름을 아래(1 물리)부터 차례로 올려 놓으세요.' },
+    { k:'name', t:'1판 · 계층 이름', hint:'계층 이름을 아래(1계층)부터 차례로 올려 놓으세요.' },
     { k:'fn',   t:'2판 · 하는 일',   hint:'설명이 가리키는 계층을 아래부터 차례로 올려 놓으세요.' },
     { k:'ex',   t:'3판 · 대표 장비 · 프로토콜', hint:'여기서 쓰이는 것들을 아래부터 차례로 올려 놓으세요.' }
   ];
@@ -477,7 +477,7 @@ function runOsi(stage){
 
   stage.appendChild(el(`<div class="card">
     <h3 id="osiT"></h3>
-    <div class="muted" id="osiH"></div>
+    <div class="muted" id="osiH"></div><p id="osiWhy" role="status"></p>
     <div class="osi" style="margin-top:12px">
       <div><div class="osihd">쌓은 탑 (위 7 ↔ 아래 1)</div><div id="osiStack"></div></div>
       <div><div class="osihd">골라 놓기</div><div id="osiPick"></div></div>
@@ -505,7 +505,7 @@ function runOsi(stage){
   function newRound(){
     const R = ROUNDS[ri];
     need = 1;
-    $('#osiT').textContent = R.t;
+    $('#osiT').textContent = R.t; $('#osiWhy').textContent='';
     $('#osiH').textContent = R.hint;
     $('#osiPick')._order = shuffle([1,2,3,4,5,6,7]);
     paintStack(); paintPick(); prog();
@@ -516,6 +516,8 @@ function runOsi(stage){
   }
   function hit(n, c){
     shots++;
+    const chosen=L[n-1];
+    $('#osiWhy').textContent=(n===need?'맞았습니다. ':'이 칸에 맞지 않습니다. ')+chosen.name+' · '+chosen.fn+' ('+chosen.ex+')';
     if(n === need){
       if(window.FX) FX.ok(c, {color:'#34d399'});
       need++;
@@ -719,7 +721,7 @@ function runLadder(stage){
   const RULE = [
     '직렬이라 <b>두 접점이 모두 통전</b>해야 출력이 켜집니다.',
     '병렬이라 <b>둘 중 하나만 통전해도</b> 출력이 켜집니다.',
-    '병렬로 묶인 둘 중 <b>하나가 통전</b>하고, 거기에 <b>직렬인 접점도 통전</b>해야 출력이 켜집니다.'
+    '병렬로 묶인 둘 중 <b>하나 이상이 통전</b>하고, 거기에 <b>직렬인 접점도 통전</b>해야 출력이 켜집니다.'
   ];
 
   function draw(){

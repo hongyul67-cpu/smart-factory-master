@@ -63,9 +63,9 @@ secs: [
       <table>
         <tr><th>계층</th><th>이름</th><th>하는 일</th><th>예</th></tr>
         <tr><td>7</td><td>응용(Application)</td><td>사용자 화면·서비스 제공</td><td>HTTP, FTP, SMTP</td></tr>
-        <tr><td>6</td><td>표현(Presentation)</td><td>데이터 형식 변환, 암호화</td><td>JPEG, MPEG, SSL</td></tr>
+        <tr><td>6</td><td>표현(Presentation)</td><td>데이터 형식 변환, 암호화</td><td>JPEG, MPEG, 문자 인코딩</td></tr>
         <tr><td>5</td><td>세션(Session)</td><td>대화의 설정·유지·종료, 동기화</td><td>NetBIOS, RPC</td></tr>
-        <tr><td>4</td><td>전송(Transport)</td><td>종단 간 신뢰성, 오류 복구·흐름 제어</td><td>TCP, UDP</td></tr>
+        <tr><td>4</td><td>전송(Transport)</td><td>프로세스 간 전달, TCP는 오류 복구·흐름 제어도 제공</td><td>TCP, UDP</td></tr>
         <tr><td>3</td><td>네트워크(Network)</td><td>경로 선택(라우팅), 논리 주소(IP)</td><td>IP, ICMP, ARP</td></tr>
         <tr><td>2</td><td>데이터링크(Data Link)</td><td>프레임 전송, 오류 검출, MAC 주소</td><td>Ethernet, Wi-Fi</td></tr>
         <tr><td>1</td><td>물리(Physical)</td><td>실제 전기·빛 신호로 보내기</td><td>케이블, 허브, 리피터</td></tr>

@@ -105,7 +105,7 @@ var FIGS = (function () {
     'OSI 7계층 — 아래 1 물리부터 위 7 응용까지, 층마다 대표 예와 그 층에서 일하는 장비',
     function () {
       var names = ['7 응용', '6 표현', '5 세션', '4 전송', '3 네트워크', '2 데이터링크', '1 물리'],
-        ex = ['HTTP · FTP · SMTP', 'JPEG · MPEG · SSL', 'NetBIOS · RPC', 'TCP · UDP', 'IP · ICMP · ARP', 'Ethernet · Wi-Fi', '케이블'],
+        ex = ['HTTP · FTP · SMTP', 'JPEG · MPEG · 문자', 'NetBIOS · RPC', 'TCP · UDP', 'IP · ICMP · ARP', 'Ethernet · Wi-Fi', '케이블'],
         devs = ['', '', '', '', '라우터', '스위치 · 브리지', '허브 · 리피터'];
       var s = t(226, 18, '대표 예', { size: 13, c: C.sub }) + t(466, 18, '장비', { size: 13, c: C.sub, a: 'e' });
       for (var i = 0; i < 7; i++) {
@@ -312,7 +312,7 @@ var FIGS = (function () {
     });
 
   add('netScale', ['정보통신망의 종류 — LAN·MAN·WAN·PAN'],
-    '잇는 범위로 나눈 통신망 — PAN(개인 주변) < LAN(건물) < MAN(도시) < WAN(국가·대륙)',
+    '잇는 범위로 나눈 통신망 — PAN(개인 주변) → LAN(건물) → MAN(도시) → WAN(국가·대륙)',
     function () {
       var cx = 168, cy = 134, s = '';
       s += ell(cx, cy, 158, 114, { fill: C.grayL, c: C.sub }) + ell(cx, cy, 118, 84, { fill: C.purpleL, c: C.purple }) +
@@ -804,9 +804,9 @@ var FIGS = (function () {
     '법령의 층 — 위로 갈수록 상위 법. 산업안전보건법은 국회가, 시행령은 대통령이, 시행규칙·고시는 고용노동부가 만든다',
     function () {
       var cx = 160, s = '', lv = ['헌법', '산업안전보건법', '시행령', '시행규칙', '고시·예규·훈령'],
-        who = ['국회', '국회', '대통령', '고용노동부', '고용노동부'], pen = ['헌법재판소', '형사처벌', '과태료 등', '과태료 등', '과태료 등'];
+        who = ['헌법 개정', '국회', '대통령', '고용노동부', '고용노동부'], pen = ['국민투표', '법률', '대통령령', '부령', '행정규칙'];
       function hw(y) { return 24 + (y - 34) * 0.62; }
-      s += t(326, 20, '만드는 곳', { size: 13, c: C.sub }) + t(406, 20, '어기면', { size: 13, c: C.sub });
+      s += t(326, 20, '구분', { size: 13, c: C.sub }) + t(406, 20, '절차·형식', { size: 13, c: C.sub });
       for (var i = 0; i < 5; i++) {
         var y1 = 34 + i * 42, y2 = y1 + 42, key = i === 1;
         s += poly([[cx - hw(y1), y1], [cx + hw(y1), y1], [cx + hw(y2), y2], [cx - hw(y2), y2]], { close: 1, fill: key ? C.orangeL : C.blueL, c: key ? C.orange : C.blue, w: 1.6 });
@@ -819,7 +819,7 @@ var FIGS = (function () {
   add('rates', ['안전관리 지표 — 계산 문제가 나옵니다'],
     '재해 지표 세 가지 — 무엇을 세서(분자) 무엇으로 나누고(분모) 얼마를 곱하나',
     function () {
-      var rw = [['도수율', C.blue, '재해 건수', '연 근로 총시간', '× 1,000,000'], ['강도율', C.green, '근로 손실 일수', '연 근로 총시간', '× 1,000'], ['천인율', C.orange, '연간 재해 건수', '연평균 근로자 수', '× 1,000']], s = '';
+      var rw = [['도수율', C.blue, '재해 건수', '연 근로 총시간', '× 1,000,000'], ['강도율', C.green, '근로 손실 일수', '연 근로 총시간', '× 1,000'], ['연천인율', C.orange, '연간 재해자 수', '연평균 근로자 수', '× 1,000']], s = '';
       rw.forEach(function (r, k) {
         var y = 48 + k * 70;
         s += box(12, y - 26, 456, 56, { fill: '#fff', c: C.edge, r: 10 });
@@ -1311,7 +1311,7 @@ var FIGS = (function () {
       }
       s += cell(0, '① 내전압', '높은 전압을 견디나', '충전부', 'kV', '외함');
       s += cell(1, '② 절연 저항', '새는 길 없이 막혔나(MΩ)', '충전부', 'MΩ', '외함');
-      s += cell(2, '③ 누설 전류', '몸을 거쳐 새는 전류 — 0.5mA', '외함', 'mA', 'gnd');
+      s += cell(2, '③ 누설 전류', '누설 전류가 기준 이내인가', '외함', 'mA', 'gnd');
       s += cell(3, '④ 접지 연속성', '외함까지 접지가 이어졌나', '외함', 'Ω', 'gnd');
       return F.svg(480, 266, s);
     });
@@ -1492,7 +1492,7 @@ var FIGS = (function () {
       s += arrow(86, 192, 104, 192, { w: 1.8, head: 8 }) + dev(106, 172, 96, 40, '드라이버', C.ink, C.grayL, { size: 14 }) + arrow(202, 192, 232, 192, { w: 1.8, head: 8 });
       s += circ(270, 192, 34, { fill: C.orangeL, c: C.orange, w: 2 });
       for (k = 0; k < 4; k++) { var a = (-90 + k * 22) * Math.PI / 180; s += line(270, 192, 270 + 30 * Math.cos(a), 192 + 30 * Math.sin(a), { c: k === 3 ? C.orange : C.grayM, w: k === 3 ? 3 : 1.4 }); }
-      s += t(318, 180, '펄스 1개 = 정해진 각도', { size: 13, b: 1, c: C.orange, ans: true }) + t(318, 202, '되먹임 없음 — 싸다', { size: 13, c: C.ink }) + t(318, 222, '실제로 간 거리는 모름', { size: 13, c: C.sub });
+      s += t(318, 180, '펄스 1개 = 정해진 각도', { size: 13, b: 1, c: C.orange, ans: true }) + t(318, 202, '개회로 예시', { size: 13, c: C.ink }) + t(318, 222, '실제로 간 거리는 모름', { size: 13, c: C.sub });
       return F.svg(480, 240, s);
     });
 
