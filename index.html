@@ -819,7 +819,7 @@ function runAbbr(stage){
       if(window.FX) FX.ok(z.btn, {color:'#34d399', n:12});
       prog();
       if(matched === PAIRS){
-        setTimeout(()=> gEnd(gameOf('abbr'), {
+        setTimeout(()=> stage.isConnected && gEnd(gameOf('abbr'), {
           ok:PAIRS, total:tries, unit:'번 만에', okLabel:'8짝을',
           note:'한 번도 헛뒤집지 않으면 8번으로 끝납니다. '
              + '약어는 📖 배우기 여러 챕터에 흩어져 있으니 헷갈린 것만 찾아 다시 읽어 보세요.'
